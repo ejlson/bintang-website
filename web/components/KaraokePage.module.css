@@ -70,6 +70,8 @@
    on top of the stage, instead of below it. */
 .scroller {
   position: relative;
+  /* Clips the stage's bleed (below) at the end of the page without breaking sticky. */
+  overflow: clip;
 }
 
 .pin {
@@ -114,10 +116,13 @@
 }
 
 /* The poster is the background, so it shows while the video loads or when it is paused
-   by preference (no download until play). Portrait screens get the 608x1080 crop. */
+   by preference (no download until play). Portrait screens get the 608x1080 crop.
+   It bleeds past the stage to the large viewport, so when mobile browsers collapse their
+   toolbars the room still fills the screen instead of leaving a strip of page below it. */
 .hero {
   position: relative;
   height: 100%;
+  height: max(100%, 100lvh);
   overflow: hidden;
   background: #0e0b0a url("/media/karaoke/karaoke-poster.webp") center / cover no-repeat;
   color: var(--paper);
@@ -167,7 +172,9 @@
 /* The subtitles step aside once the information starts to come in. */
 .subs {
   position: absolute;
-  inset: 0;
+  inset: 0 0 auto;
+  /* The stage, not the bleed: the subtitles stay above the browser's toolbar. */
+  height: var(--stage-h);
   transition: opacity 0.4s var(--ease);
 }
 
@@ -184,7 +191,8 @@
 .pause {
   position: absolute;
   z-index: 4;
-  bottom: 12px;
+  /* 12px above the stage's foot, not the bleed's, so the toolbar never covers it. */
+  bottom: calc(100% - var(--stage-h) + 12px);
   left: calc(var(--gutter) - 12px);
   display: flex;
   align-items: center;
