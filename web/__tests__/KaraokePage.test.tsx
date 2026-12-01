@@ -82,7 +82,15 @@ describe("Karaoke page", () => {
     const href = within(hire).getByRole("link", { name: /Enquire/ }).getAttribute("href")!;
     expect(href.startsWith(`mailto:${site.email}?`)).toBe(true);
     expect(new URLSearchParams(href.split("?")[1]).get("subject")).toBe("Karaoke room hire");
-    expect(within(hire).getByRole("link", { name: site.email })).toHaveAttribute("href", `mailto:${site.email}`);
+  });
+
+  it("prices the room hire and links to the private hire packages", () => {
+    render(<Karaoke />);
+    const hire = screen.getByRole("region", { name: "The whole room" });
+    expect(hire).toHaveTextContent("Hire our lower ground floor and the karaoke comes with it, from £1,000 minimum spend.");
+    expect(within(hire).getByRole("link", { name: /^Packages & prices/ })).toHaveAttribute("href", "/contact/private-hire");
+    // The bare email address link gave way to the packages link.
+    expect(within(hire).queryByRole("link", { name: site.email })).toBeNull();
   });
 
   it("sets Book a table and Enquire as the cinematic button, keeping their full names", () => {

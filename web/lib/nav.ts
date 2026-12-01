@@ -18,6 +18,7 @@ export const BOOKING_URL = "https://www.opentable.co.uk/r/bintang-london";
 /** Enquiry pages, listed on the right of the header. */
 export const bookLinks: NavLink[] = [
   { href: "/contact/karaoke", en: "Karaoke", tl: "Kantahan" },
+  { href: "/contact/private-hire", en: "Private hire", tl: "Pribadong Okasyon" },
   { href: "/contact", en: "Contact us", tl: "Makipag-ugnayan" },
 ];
 

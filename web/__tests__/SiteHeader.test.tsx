@@ -8,7 +8,7 @@ import { BOOKING_URL, allLinks, bookLinks, exploreLinks } from "@/lib/nav";
 import { site, socials } from "@/lib/site";
 import { fireMediaChange, mediaListeners, motion } from "../vitest.setup";
 
-const DESKTOP_QUERY = "(width >= 768px)";
+const DESKTOP_QUERY = "(width >= 1100px)";
 const desktopListeners = () => mediaListeners.get(DESKTOP_QUERY)?.size ?? 0;
 
 const EXPECTED_EXPLORE = [
@@ -20,6 +20,7 @@ const EXPECTED_EXPLORE = [
 
 const EXPECTED_BOOK = [
   ["Karaoke", "Kantahan", "/contact/karaoke"],
+  ["Private hire", "Pribadong Okasyon", "/contact/private-hire"],
   ["Contact us", "Makipag-ugnayan", "/contact"],
 ] as const;
 
@@ -75,7 +76,7 @@ describe("SiteHeader links", () => {
   it("nav data matches the spec", () => {
     expect(exploreLinks.map((l) => [l.en, l.tl, l.href])).toEqual(EXPECTED_EXPLORE.map((l) => [...l]));
     expect(bookLinks.map((l) => [l.en, l.tl, l.href])).toEqual(EXPECTED_BOOK.map((l) => [...l]));
-    expect(allLinks).toHaveLength(6);
+    expect(allLinks).toHaveLength(7);
   });
 
   it("marks Tagalog lines with lang=tl", () => {

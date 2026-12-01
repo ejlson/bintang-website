@@ -357,9 +357,15 @@ describe("the old blog archive", () => {
     }
   });
 
-  it("no longer redirects to the removed Groups and Private hire pages", async () => {
+  it("301s the old Groups and Private hire pages to the private hire page", async () => {
     const redirects = await nextConfig.redirects!();
-    expect(redirects.find((r) => r.source === "/large-group-bookings")?.destination).toBe("/contact");
-    expect(redirects.find((r) => r.source === "/private-hires")?.destination).toBe("/contact");
+    expect(redirects.find((r) => r.source === "/large-group-bookings")).toMatchObject({
+      destination: "/contact/private-hire#large-groups",
+      permanent: true,
+    });
+    expect(redirects.find((r) => r.source === "/private-hires")).toMatchObject({
+      destination: "/contact/private-hire",
+      permanent: true,
+    });
   });
 });

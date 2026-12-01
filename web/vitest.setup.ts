@@ -9,7 +9,7 @@ afterEach(() => {
 /**
  * Tests flip these to simulate media-query state:
  * - `reduce`: the OS "reduce motion" setting.
- * - `desktop`: viewport at or above the 768px breakpoint ("(width >= 768px)").
+ * - `desktop`: viewport at or above the 1100px header breakpoint ("(width >= 1100px)").
  */
 export const motion = { reduce: false, desktop: false };
 
@@ -25,7 +25,7 @@ export function fireMediaChange(query: string, matches: boolean) {
 
 function evaluate(query: string) {
   if (query.includes("prefers-reduced-motion")) return motion.reduce;
-  if (query.includes("width >= 768px") || query.includes("min-width: 768px")) return motion.desktop;
+  if (query.includes("width >= 1100px") || query.includes("min-width: 1100px")) return motion.desktop;
   return false;
 }
 

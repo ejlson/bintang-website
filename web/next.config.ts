@@ -21,10 +21,10 @@ const nextConfig: NextConfig = {
     { source: "/menus0", destination: "/menu", permanent: true },
     { source: "/menus", destination: "/menu", permanent: true },
     { source: "/reservations", destination: "/contact", permanent: true },
-    // Groups and private hire have no pages of their own: the Contact page takes both enquiries.
-    { source: "/large-group-bookings", destination: "/contact", permanent: true },
+    // Private hire and large groups share one page; the old large-group page lands on its section.
+    { source: "/large-group-bookings", destination: "/contact/private-hire#large-groups", permanent: true },
     { source: "/karaoke", destination: "/contact/karaoke", permanent: true },
-    { source: "/private-hires", destination: "/contact", permanent: true },
+    { source: "/private-hires", destination: "/contact/private-hire", permanent: true },
     {
       source: "/blog/2023/9/11/londons-best-new-cocktail-bintangs-clarified-ube-colada",
       destination: "/journal/bintang-clarified-ube-colada",

@@ -85,8 +85,7 @@ export function KaraokePage() {
                 The whole <i>room</i>
               </h2>
               <p className={styles.m}>
-                Hire our lower ground floor and the karaoke comes with it. Email us for room-hire prices and available
-                time slots.
+                Hire our lower ground floor and the karaoke comes with it, from £1,000 minimum spend.
               </p>
               {/* Keeps the space the photo had, so the buttons sit where they did. */}
               <div className={styles.shot} aria-hidden="true" />
@@ -98,9 +97,9 @@ export function KaraokePage() {
                   <span className="cine-frame">Enquire</span>{" "}
                   <span className="sr-only">about the karaoke room by email</span>
                 </a>
-                <a href={`mailto:${site.email}`} className={styles.more}>
-                  {site.email}
-                </a>
+                <Link href="/contact/private-hire" className={styles.more}>
+                  Packages &amp; prices {ARROW}
+                </Link>
               </div>
             </section>
           </div>

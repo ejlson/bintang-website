@@ -545,7 +545,7 @@
 
 .leaving .overlayList .link {
   animation: row-out 0.28s cubic-bezier(0.4, 0, 1, 1) both;
-  animation-delay: calc((5 - var(--i, 0)) * 0.025s);
+  animation-delay: calc((6 - var(--i, 0)) * 0.025s);
 }
 
 .leaving .overlayFoot {
@@ -629,8 +629,10 @@
 }
 
 /* Narrow desktops: smaller type and gaps so both lists fit on one row,
-   keeping the 22px lines so items still match the 44px Book pill. */
-@media (768px <= width < 1024px) {
+   keeping the 22px lines so items still match the 44px Book pill.
+   Below 1100px the three enquiry links and Book no longer fit beside the
+   centred lion, so the bar switches to the menu button (next block). */
+@media (1100px <= width < 1320px) {
   .list {
     column-gap: 20px;
     font-size: 15px;
@@ -641,7 +643,7 @@
   }
 }
 
-@media (width < 768px) {
+@media (width < 1100px) {
   /* Logo left; Book + Menu right (no room for both beside a centred mark). */
   .header {
     grid-template-columns: auto 1fr auto;

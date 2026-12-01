@@ -215,9 +215,27 @@ Facts come from the karaoke sheet in `lib/menu.ts` and the current bintangrestau
 3. **≤ 900px:** the film goes and the rows stack; **≤ 600px:** the value sits under the label.
 4. **Motion:** the title rises from a mask, then the film and rows fade up in turn. None for reduced motion.
 
+## Private hire & large groups (1 Dec 2026; option C "Split" on the Claude Design canvas "Bintang Private Hire")
+
+`components/PrivateHirePage` at `/contact/private-hire` (beside `/contact/karaoke`), data in `lib/privateHire.ts`. One page for what the old site sold on `/private-hires` (whole-room packages) and `/large-group-bookings` (the group area and its set menu). Both are booked by phone or email with a manager, not on OpenTable.
+
+**Rule:** the cancellation policy is for **large group bookings only**. It sits inside the large-group column under its own heading ("Large group bookings · Cancellation policy"), never beside the private-hire packages or an OpenTable "Book a table".
+
+1. **Look:** paper page, ink type, `--red-deep` for small notes; Aquavit throughout. Header `tone="ink" mark="ink"`, Private hire current.
+2. **Title:** "PRIVATE HIRE" (FitTitle, H1) between 2px rules with Contact's 1.4vw side margins; a strap under it ("Two ways to celebrate at Bintang" · events list).
+3. **Two columns** split by a 1px rule (stacked ≤ 1000px):
+   - **01 · Private hire — The whole room:** karaoke-room photo; three packages (5–7pm £1,000 · 6–11pm £2,200, most popular · 8:30–11pm £1,200, karaoke for the rest of the evening), each a minimum spend + 12.5% discretionary service charge; Enquire (`.cine-book`, `mailto:` subject "Private hire") and the phone.
+   - **02 · Large group bookings (`#large-groups`) — Up to 26 guests:** buffet photo; shared set menu £47 per head; dietary note; the **cancellation policy** as an ink panel: 3 days' notice or more → no fee · less than 3 days → £20 per person · on the day → full menu price; Enquire (subject "Large group booking") and the phone.
+4. **How to book:** phone, email, "A manager replies within 48 hours." Then the shared footer.
+5. **Motion:** the title rises from a mask, the strap and columns fade up in turn; none for reduced motion.
+6. **Header (1 Dec 2026):** "Private hire · Pribadong Okasyon" between Karaoke and Contact us (`lib/nav.ts`). Three enquiry links and Book don't fit beside the centred lion below ~1100px, so the menu button now takes over below **1100px** (was 768px; `DESKTOP_QUERY` in `SiteHeader.tsx`) and the compact type runs 1100–1320px.
+7. **Links in:** Contact's foot link "Private hire & groups →"; Karaoke "02 · Private hire" now says "from £1,000 minimum spend" with "Packages & prices →". Redirects: `/private-hires` → `/contact/private-hire`, `/large-group-bookings` → `/contact/private-hire#large-groups`. In the sitemap.
+
+**Open (restaurant to confirm):** "no fee" with 3 days' notice (the old wording only asks for 3 days' notice) · does private hire have its own deposit or cancellation terms? · group price: Karaoke "01 · Group dining" says £38 per person, the old large-group page £47 per head (not yet linked to `#large-groups` until settled) · is the Christmas Group set menu (£47) the large-group menu (not linked yet) · "Pribadong Okasyon" needs the native-speaker check.
+
 ## Placeholder pages
 
-None. The "Coming soon / Malapit na" pages for Groups and Private hire (and the `Placeholder` component) were removed on 24 Nov 2026 so no visitor lands on an empty page. Group and private-hire enquiries go to `/contact` (its Write row: "Groups, private hire and karaoke nights.") and `/contact/karaoke`. Don't add a page until it has real content.
+None. The "Coming soon / Malapit na" pages for Groups and Private hire (and the `Placeholder` component) were removed on 24 Nov 2026 so no visitor lands on an empty page. Group and private-hire enquiries go to `/contact` (its Write row: "Groups, private hire and karaoke nights.") and `/contact/karaoke`, and from 1 Dec 2026 to `/contact/private-hire` (above), which has real content. Don't add a page until it has real content.
 
 ## Done means
 

@@ -127,8 +127,8 @@ export function ContactPage() {
                   Book a table{" "}
                   <span className="sr-only">on OpenTable (opens in a new tab)</span>
                 </a>
-                <Link href="/contact/karaoke" className={styles.more}>
-                  Karaoke &amp; private hire {ARROW}
+                <Link href="/contact/private-hire" className={styles.more}>
+                  Private hire &amp; groups {ARROW}
                 </Link>
               </div>
             </div>

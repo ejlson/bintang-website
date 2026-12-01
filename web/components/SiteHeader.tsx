@@ -24,7 +24,7 @@ type Props = {
 };
 
 /** Matches the CSS breakpoint where the split nav replaces the menu button. */
-const DESKTOP_QUERY = "(width >= 768px)";
+const DESKTOP_QUERY = "(width >= 1100px)";
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 /** How long the overlay stays on screen to play its way out (SiteHeader.module.css › .leaving). */
 const LEAVE_MS = 500;

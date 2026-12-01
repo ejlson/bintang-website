@@ -37,13 +37,14 @@ describe("Contact page", () => {
     }
   });
 
-  it("offers booking on OpenTable and a karaoke link", () => {
+  it("offers booking on OpenTable and a private hire & groups link", () => {
     render(<Contact />);
     // The header's Book link shares this name; the page's own is the one in <main>.
     const books = screen.getAllByRole("link", { name: "Book a table on OpenTable (opens in a new tab)" });
     const pageBook = books.find((a) => a.closest("main"));
     expect(pageBook).toHaveAttribute("href", BOOKING_URL);
-    expect(screen.getByRole("link", { name: /Karaoke & private hire/ })).toHaveAttribute("href", "/contact/karaoke");
+    expect(screen.getByRole("link", { name: /^Private hire & groups/ })).toHaveAttribute("href", "/contact/private-hire");
+    expect(screen.queryByRole("link", { name: /Karaoke & private hire/ })).toBeNull();
   });
 
   it("sets Book a table like the header's Book button, opening OpenTable in a new tab", () => {
