@@ -68,16 +68,20 @@ body {
 }
 
 /* Phones: iOS Safari paints a toolbar solid whenever a fixed element touches
-   that screen edge. The vignette keeps the top bar black but stops halfway
-   down, so the page shows through the bottom bar's glass. The gradient is
-   still drawn at full-screen size, so its top half looks the same. */
+   that screen edge. The vignette keeps the top bar black but stops short of
+   the bottom (at 80% of the screen), so the page shows through the bottom
+   bar's glass. The gradient is still drawn at full-screen size, and a mask
+   fades it out over its lower part, so the sides taper off softly instead
+   of ending in a hard line partway down the screen. */
 @media (hover: none) and (pointer: coarse) {
   .vignette {
     bottom: auto;
-    height: 50%;
-    background-size: 100% 200%;
+    height: 80%;
+    background-size: 100% 125%;
     background-position: top;
     background-repeat: no-repeat;
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent);
   }
 }
 
