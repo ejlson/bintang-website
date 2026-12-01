@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BOOKING_URL } from "@/lib/nav";
-import { hours, site, socials } from "@/lib/site";
+import { delivery, hours, site, socials } from "@/lib/site";
+import { DELIVERY_ICON_PATHS } from "@/lib/socialIcons";
 import { BackToTop } from "./BackToTop";
 import { FooterLion } from "./FooterLion";
 import styles from "./SiteFooter.module.css";
@@ -16,7 +17,7 @@ const ICONS: Record<(typeof socials)[number]["name"], string> = {
 /**
  * Site footer: the full Bintang lion across the page, sharp at the head and
  * fading away towards the bottom, its tail swaying when the footer comes into
- * view (components/FooterLion), with small type at the edges and Instagram and TikTok icons by "Since 1987".
+ * view (components/FooterLion), with small type at the edges and Instagram, TikTok, Deliveroo and Uber Eats icons by "Since 1987".
  * It has no colour of its own: the lion and text take the page's text colour,
  * the background is the page's. Render it as the last child of a page's <main>.
  */
@@ -28,20 +29,34 @@ export function SiteFooter() {
       <div className={styles.top}>
         <div className={styles.start}>
           <p className={styles.since}>Since 1987</p>
-          <ul aria-label="Follow Bintang" className={styles.socials}>
-            {socials.map((s) => (
-              <li key={s.name}>
-                <a href={s.url} target="_blank" rel="noopener" className={styles.social}>
-                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
-                    <path d={ICONS[s.name]} fill="currentColor" />
-                  </svg>
-                  <span className="sr-only">
-                    {s.name} (opens in a new tab)
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <div className={styles.icons}>
+            <ul aria-label="Follow Bintang" className={styles.socials}>
+              {socials.map((s) => (
+                <li key={s.name}>
+                  <a href={s.url} target="_blank" rel="noopener" className={styles.social}>
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                      <path d={ICONS[s.name]} fill="currentColor" />
+                    </svg>
+                    <span className="sr-only">
+                      {s.name} (opens in a new tab)
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <ul aria-label="Order delivery" className={`${styles.socials} ${styles.delivery}`}>
+              {delivery.map((d) => (
+                <li key={d.name}>
+                  <a href={d.url} target="_blank" rel="noopener" className={styles.social}>
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                      <path d={DELIVERY_ICON_PATHS[d.name]} fill="currentColor" />
+                    </svg>
+                    <span className="sr-only">Order on {d.name} (opens in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
         <nav aria-label="More" className={styles.links}>
           <Link href="/contact">Contact us</Link>

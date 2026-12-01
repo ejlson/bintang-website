@@ -17,6 +17,8 @@ import {
   type MenuItem,
   type MenuSheet,
 } from "@/lib/menu";
+import { delivery } from "@/lib/site";
+import { DELIVERY_ICON_PATHS } from "@/lib/socialIcons";
 import { PrintedSheetViewer } from "./PrintedSheetViewer";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
@@ -402,6 +404,36 @@ export function MenuPage() {
           <Link href="/contact" className="cine-book">
             <span className="cine-frame">Book a table</span>
           </Link>
+          <div className={styles.order}>
+            <p className={styles.orderLabel}>Or order delivery</p>
+            <ul className={styles.orderList}>
+              {delivery.map((d) => (
+                <li key={d.name}>
+                  <a
+                    href={d.url}
+                    target="_blank"
+                    rel="noopener"
+                    className={styles.orderLink}
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="20"
+                      height="20"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d={DELIVERY_ICON_PATHS[d.name]}
+                        fill="currentColor"
+                      />
+                    </svg>
+                    {d.name}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
 

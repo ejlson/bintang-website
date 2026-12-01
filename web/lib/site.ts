@@ -20,6 +20,12 @@ export const socials = [
   { name: "TikTok", handle: "@bintang_restaurant", url: "https://www.tiktok.com/@bintang_restaurant" },
 ] as const;
 
+/** Bintang's delivery listings, shown on the Menu page and in the footer. */
+export const delivery = [
+  { name: "Deliveroo", url: "https://deliveroo.co.uk/menu/london/camden/bintang" },
+  { name: "Uber Eats", url: "https://www.ubereats.com/gb/london/food-delivery/bintang/blNrqjjlSmmAa95vdZBJVg" },
+] as const;
+
 type Day = "Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday" | "Saturday" | "Sunday";
 
 export type Hours = {
