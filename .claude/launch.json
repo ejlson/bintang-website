@@ -53,6 +53,15 @@
         "exec npm --prefix web run start -- --port \"${PORT:-3004}\""
       ],
       "port": 3004
+    },
+    {
+      "name": "bintang-worker",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd web && exec npx wrangler dev --port 8787 --local"
+      ],
+      "port": 8787
     }
   ]
 }

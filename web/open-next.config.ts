@@ -6,7 +6,7 @@
 // next.config.ts, which OpenNext does not support yet; `npm run build` is
 // unaffected.
 //
-// @opennextjs/cloudflare is pinned in package.json (as on Café Mama): 1.20.18
+// @opennextjs/cloudflare is pinned in package.json (as on Café Mama): 1.20.19
 // accepts Next >=16.4.5, and this site is on 16.4.6.
 import { defineCloudflareConfig } from "@opennextjs/cloudflare";
 

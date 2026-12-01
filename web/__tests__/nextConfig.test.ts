@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import type { NextConfig } from "next";
 import { matchHas } from "next/dist/shared/lib/router/utils/prepare-destination";
 import archive from "@/lib/journal.archive.json";
+import securityHeaders from "@/lib/security-headers.json";
 
 type Has = NonNullable<Awaited<ReturnType<NonNullable<NextConfig["redirects"]>>>[number]["has"]>;
 
@@ -41,7 +42,36 @@ describe("next.config headers()", () => {
         has: [{ type: "host", value: ".*\\.workers\\.dev" }],
         headers: [{ key: "X-Robots-Tag", value: "noindex" }],
       },
+      { source: "/:path*", headers: securityHeaders },
     ]);
+  });
+
+  it("sends the security headers on every host, and no X-Powered-By", async () => {
+    const config = await loadConfig();
+    expect(config.poweredByHeader).toBe(false);
+    const rules = await config.headers!();
+    const security = rules.find((r) => r.headers.some((h) => h.key === "Strict-Transport-Security"));
+    expect(security?.has).toBeUndefined();
+    const keys = security!.headers.map((h) => h.key);
+    expect(keys).toEqual(expect.arrayContaining([
+      "Strict-Transport-Security", "X-Content-Type-Options", "X-Frame-Options",
+      "Content-Security-Policy", "Referrer-Policy", "Permissions-Policy",
+    ]));
+    // No includeSubDomains/preload: those are hard to undo.
+    expect(security!.headers.find((h) => h.key === "Strict-Transport-Security")!.value).toBe("max-age=31536000");
+  });
+
+  it("lib/security-headers.json is a clean list: unique keys, single-line values, no X-Robots-Tag", () => {
+    const keys = securityHeaders.map((h) => h.key.toLowerCase());
+    expect(new Set(keys).size).toBe(keys.length);
+    expect(keys).not.toContain("x-robots-tag");
+    for (const h of securityHeaders) {
+      // A newline or colon in a key, or a newline in a value, would break the `_headers` file.
+      expect(h.key).toMatch(/^[A-Za-z][A-Za-z-]*$/);
+      expect(h.value).not.toMatch(/[\r\n]/);
+      expect(h.value.trim()).toBe(h.value);
+      expect(h.value).not.toBe("");
+    }
   });
 
   it("every rule sending X-Robots-Tag carries a host condition", async () => {
@@ -128,6 +158,8 @@ describe("scripts/preview-noindex.mjs", () => {
     tmp = fs.mkdtempSync(path.join(os.tmpdir(), "bintang-noindex-"));
     fs.mkdirSync(path.join(tmp, "scripts"));
     fs.copyFileSync(script, path.join(tmp, "scripts", "preview-noindex.mjs"));
+    fs.mkdirSync(path.join(tmp, "lib"));
+    fs.copyFileSync(path.resolve(__dirname, "..", "lib", "security-headers.json"), path.join(tmp, "lib", "security-headers.json"));
     const assets = path.join(tmp, ".open-next", "assets");
     if (withAssets) fs.mkdirSync(assets, { recursive: true });
     const run = () => execFileSync(process.execPath, [path.join(tmp!, "scripts", "preview-noindex.mjs")], { stdio: "pipe" });
@@ -143,14 +175,17 @@ describe("scripts/preview-noindex.mjs", () => {
     return new RegExp(`^${esc.replace(/\*/g, ".*").replace(/:\w+/g, "[^./]+")}$`);
   };
 
-  it("writes noindex rules for the workers.dev hosts only", () => {
+  it("writes noindex rules for the workers.dev hosts only, then security headers for every host", () => {
     const { assets, run } = sandbox(true);
     run();
     const out = fs.readFileSync(path.join(assets, "_headers"), "utf8");
     expect(out).toBe(
       `https://${WORKERS_DEV}/*\n  X-Robots-Tag: noindex\n` +
-        `https://:version-${WORKERS_DEV}/*\n  X-Robots-Tag: noindex\n`,
+        `https://:version-${WORKERS_DEV}/*\n  X-Robots-Tag: noindex\n` +
+        `/*\n${securityHeaders.map((h) => `  ${h.key}: ${h.value}\n`).join("")}`,
     );
+    // Only the host rules may carry noindex.
+    expect(out.split("/*\n").at(-1)).not.toMatch(/X-Robots-Tag/);
 
     const res = out.split("\n").filter((l) => l.startsWith("https://")).map(patternToRegExp);
     const hit = (url: string) => res.some((re) => re.test(url));

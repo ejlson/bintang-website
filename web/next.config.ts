@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import archive from "./lib/journal.archive.json";
+import securityHeaders from "./lib/security-headers.json";
 
 /** Set by the Cloudflare (OpenNext) build (open-next.config.ts), never by `npm run build`. */
 const preview = process.env.BINTANG_PREVIEW === "1";
@@ -12,6 +13,8 @@ const nextConfig: NextConfig = {
   partialPrefetching: !preview,
   // Hide the on-screen route indicator in dev; errors still surface.
   devIndicators: false,
+  // No `X-Powered-By: Next.js` on responses.
+  poweredByHeader: false,
   // Lets a phone on the same Wi-Fi load the dev server from the Mac's LAN
   // address (dev only; ignored by builds). Update if the Mac's IP changes.
   allowedDevOrigins: ["192.168.1.149"],
@@ -52,6 +55,10 @@ const nextConfig: NextConfig = {
       has: [{ type: "host", value: ".*\\.workers\\.dev" }],
       headers: [{ key: "X-Robots-Tag", value: "noindex" }],
     },
+    // Security headers on every page, every host (lib/security-headers.json).
+    // HSTS has no includeSubDomains, so other subdomains are not forced to
+    // https. Static files get the same list from scripts/preview-noindex.mjs.
+    { source: "/:path*", headers: securityHeaders },
   ],
 };
 
