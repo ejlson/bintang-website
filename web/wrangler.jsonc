@@ -1,8 +1,11 @@
-// Cloudflare preview of the Bintang site (OpenNext), same setup as Café Mama's.
-// workers.dev only: no routes and no custom domain, so it never answers for
-// bintangrestaurant.co.uk. Every response carries `X-Robots-Tag: noindex`
-// (pages: next.config.ts; static files: scripts/preview-noindex.mjs), so
-// search engines leave it alone.
+// The Bintang site on Cloudflare (OpenNext), same setup as Café Mama's.
+// Serves www.bintangrestaurant.co.uk and the bare domain (which next.config.ts
+// redirects to www), plus the workers.dev address for checks. Only the
+// workers.dev address carries `X-Robots-Tag: noindex` (pages: next.config.ts;
+// static files: scripts/preview-noindex.mjs).
+//
+// The custom domains need no A/AAAA/CNAME records of their own for those names
+// in the Cloudflare zone: a deploy fails while the old Squarespace ones exist.
 //
 //   npm run preview:build     CMS pull + OpenNext build into .open-next/
 //   npm run preview:deploy    upload it as the `bintang-website` Worker (the
@@ -16,6 +19,10 @@
     "nodejs_compat"
   ],
   "workers_dev": true,
+  "routes": [
+    { "pattern": "www.bintangrestaurant.co.uk", "custom_domain": true },
+    { "pattern": "bintangrestaurant.co.uk", "custom_domain": true }
+  ],
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"

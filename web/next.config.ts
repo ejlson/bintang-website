@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 import archive from "./lib/journal.archive.json";
 
-/** Set by the Cloudflare preview build (open-next.config.ts), never by `npm run build`. */
+/** Set by the Cloudflare (OpenNext) build (open-next.config.ts), never by `npm run build`. */
 const preview = process.env.BINTANG_PREVIEW === "1";
 
 const nextConfig: NextConfig = {
@@ -17,6 +17,14 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["192.168.1.149"],
   // 301s from the old Squarespace site's URLs, so links and search rankings carry over.
   redirects: async () => [
+    // The bare domain goes to www, the site's one address (SITE_URL in lib/seo.ts),
+    // as it did on Squarespace. Static files never reach Next, so they skip this.
+    {
+      source: "/:path*",
+      has: [{ type: "host", value: "bintangrestaurant\\.co\\.uk" }],
+      destination: "https://www.bintangrestaurant.co.uk/:path*",
+      permanent: true,
+    },
     { source: "/home", destination: "/", permanent: true },
     { source: "/menus0", destination: "/menu", permanent: true },
     { source: "/menus", destination: "/menu", permanent: true },
@@ -35,10 +43,16 @@ const nextConfig: NextConfig = {
     // Everything else from the old blog (seasonal offers, tag and category pages).
     { source: "/blog/:path*", destination: "/journal", permanent: true },
   ],
-  // The preview on workers.dev must never be indexed.
-  ...(preview
-    ? { headers: async () => [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] }] }
-    : {}),
+  // The workers.dev address (and its version previews) must never be indexed;
+  // the real domain must be. Static files get the same rule from
+  // scripts/preview-noindex.mjs.
+  headers: async () => [
+    {
+      source: "/:path*",
+      has: [{ type: "host", value: ".*\\.workers\\.dev" }],
+      headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+    },
+  ],
 };
 
 export default nextConfig;
