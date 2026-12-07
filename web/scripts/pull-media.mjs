@@ -199,6 +199,7 @@ let ffmpegPath;
 async function ffmpeg(args) {
   ffmpegPath ??= (await import("ffmpeg-static")).default;
   if (!ffmpegPath) fail("ffmpeg-static has no binary for this machine");
+  if (!(await fileExists(ffmpegPath))) fail(`ffmpeg isn't installed at ${ffmpegPath} (ffmpeg-static's install script didn't run or couldn't download it)`);
   return new Promise((resolve, reject) => {
     const child = spawn(ffmpegPath, ["-hide_banner", "-loglevel", "error", "-y", ...args], { stdio: ["ignore", "pipe", "pipe"] });
     let out = "";
@@ -210,13 +211,16 @@ async function ffmpeg(args) {
   });
 }
 
-/** How many video frames a file holds; 0 when it has no video stream. */
+/** How many video frames a file holds; 0 when it has no video stream. Any
+ *  other failure (ffmpeg missing, a broken file) is thrown as it is, never
+ *  read as "no frames". */
 async function frames(file) {
   try {
     const out = await ffmpeg(["-i", file, "-map", "0:v:0", "-c", "copy", "-f", "null", "-progress", "pipe:1", "-"]);
     return Number([...out.matchAll(/^frame=(\d+)$/gm)].at(-1)?.[1] ?? 0);
-  } catch {
-    return 0;
+  } catch (err) {
+    if (/matches no streams|does not contain any stream/.test(String(err?.message))) return 0;
+    throw err;
   }
 }
 
@@ -255,6 +259,8 @@ function download(asset, where) {
 const H264 = ["-c:v", "libx264", "-preset", "medium", "-crf", "23", "-profile:v", "high", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an"];
 const cover = (w, h) => `scale=${w}:${h}:force_original_aspect_ratio=increase,crop=${w}:${h},setsar=1`;
 
+/** Checks a film encoded in this pull. Reused files were checked when they
+ *  were encoded, so a build where no film changed never needs ffmpeg. */
 async function checkOutput(name, where, start) {
   /* ffmpeg succeeds with an empty file when "Start at" is past the film's end. */
   if ((await frames(path.join(WORK_DIR, name))) === 0) {
@@ -281,8 +287,8 @@ async function film(field, f) {
       "-vf", cover(width, height), "-fpsmax", String(limits.filmMaxFps), ...H264,
       path.join(WORK_DIR, `${base}.mp4`),
     ]);
+    await checkOutput(`${base}.mp4`, where, start);
   }
-  await checkOutput(`${base}.mp4`, where, start);
   let poster;
   if (f.poster?.asset) {
     poster = await photo(f.poster, width, height, og, `${where}'s poster`);
@@ -314,8 +320,8 @@ async function clip(id, shape, c) {
       "-map", "[v]", ...H264,
       path.join(WORK_DIR, `${base}.mp4`),
     ]);
+    await checkOutput(`${base}.mp4`, where, start);
   }
-  await checkOutput(`${base}.mp4`, where, start);
   return `${PUBLIC_PATH}/${base}.mp4`;
 }
 
