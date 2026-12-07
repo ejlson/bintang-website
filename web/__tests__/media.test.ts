@@ -442,11 +442,25 @@ describe("importing pull-media.mjs", () => {
     `;
     const out = execFileSync(process.execPath, ["--input-type=module", "-e", probe], { cwd: ROOT, encoding: "utf8" });
     expect(JSON.parse(out.trim().split("\n").at(-1)!)).toEqual({
-      exports: ["MEDIA_QUERY", "checkDoc", "cleanupMedia", "cropRect", "prepareMedia"],
+      exports: ["MEDIA_QUERY", "checkDoc", "cleanupMedia", "cropRect", "ffmpegStatus", "prepareMedia"],
       calls: [],
     });
     expect(statSync(snapPath).mtimeMs).toBe(before);
     expect(existsSync(`${snapPath}.partial`)).toBe(false);
     expect(existsSync(join(ROOT, `${cms.media.dir}.partial`))).toBe(false);
+  });
+
+  it("ffmpegStatus reports one line and never throws, with or without a working ffmpeg", () => {
+    const script = pathToFileURL(resolve(ROOT, "scripts", "pull-media.mjs")).href;
+    // In a separate Node, so the second run can point ffmpeg-static at nothing.
+    const run = (env: Record<string, string>) =>
+      execFileSync(
+        process.execPath,
+        ["--input-type=module", "-e", `const m = await import(${JSON.stringify(script)}); console.log(await m.ffmpegStatus());`],
+        { cwd: ROOT, encoding: "utf8", env: { ...process.env, ...env } },
+      ).trim();
+    expect(run({})).toMatch(/^pull-media: ffmpeg runs here \(ffmpeg version /);
+    // ffmpeg-static honours FFMPEG_BIN, so this stands in for a machine where it didn't install.
+    expect(run({ FFMPEG_BIN: join(ROOT, "no-such-ffmpeg") })).toMatch(/^pull-media: WARNING ffmpeg can't run here: ffmpeg isn't installed at .*no-such-ffmpeg/);
   });
 });

@@ -211,6 +211,21 @@ async function ffmpeg(args) {
   });
 }
 
+/**
+ * One line in the build log saying whether ffmpeg runs here. Never fails the
+ * build: a build where no film changed doesn't need it. But when it can't
+ * run, changing a film in the Studio will fail the build, so say so up front.
+ */
+export async function ffmpegStatus() {
+  try {
+    const version = (await ffmpeg(["-version"])).split("\n")[0].trim();
+    return `pull-media: ffmpeg runs here (${version})`;
+  } catch (err) {
+    const why = String(err?.message ?? err).replace(/^pull-media: /, "");
+    return `pull-media: WARNING ffmpeg can't run here: ${why}. Photos still update; a changed film or clip will fail this build until it's fixed (or run \`npm run pull-media\` on a Mac and push).`;
+  }
+}
+
 /** How many video frames a file holds; 0 when it has no video stream. Any
  *  other failure (ffmpeg missing, a broken file) is thrown as it is, never
  *  read as "no frames". */
@@ -333,6 +348,7 @@ async function clip(id, shape, c) {
  * the media, Journal and menus together once all of them are ready.
  */
 export async function prepareMedia(query) {
+  console.log(await ffmpegStatus());
   const doc = await query(MEDIA_QUERY, { id: DOC_ID });
   checkDoc(doc);
   await fs.rm(WORK_DIR, { recursive: true, force: true });
