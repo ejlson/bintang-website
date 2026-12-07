@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { PHOTOS_BY_SPOT, type PhotoSpot } from "@/lib/media";
 import Link from "next/link";
 import { BOOKING_URL } from "@/lib/nav";
 import { hours, site } from "@/lib/site";
@@ -24,32 +25,31 @@ export const YEARS = [
   { year: "2026", text: "Belly enters the Michelin Guide, and Bunso opens on Hawley Road." },
 ];
 
-/** Then and now: stills from the about film, plus the garden. */
+const pick = (spot: PhotoSpot) => ({ src: PHOTOS_BY_SPOT[spot].src, alt: PHOTOS_BY_SPOT[spot].alt });
+const { historyHalloweenShopfront: halloween, historyBambooDiningRoom: bamboo } = PHOTOS_BY_SPOT;
+
+/** Then and now: stills from the about film, plus the garden. Photos and descriptions from the CMS (lib/media.ts). */
 export const ALBUM = [
   {
-    src: "/media/about/then-first-shopfront.jpg",
-    alt: "An old photograph of the first Bintang shopfront with its scalloped awning, held up in the garden",
+    ...pick("thenFirstShopfront"),
     when: ["Then", "Noon"],
     name: ["The first", "shopfront"],
     caption: "The scalloped awning on Kentish Town Road, from the family album.",
   },
   {
-    src: "/media/about/then-dining-room.jpg",
-    alt: "An old photograph of the original dining room hung with bunting",
+    ...pick("thenDiningRoom"),
     when: ["Then", "Noon"],
     name: ["The dining", "room"],
     caption: "Bunting over every table, from the family album.",
   },
   {
-    src: "/media/about/now-kentish-town-road.jpg",
-    alt: "The Bintang shopfront on Kentish Town Road today, with its red neon sign",
+    ...pick("nowKentishTownRoad"),
     when: ["Now", "Ngayon"],
     name: ["Kentish Town", "Road"],
     caption: "The same address today, under a red neon sign.",
   },
   {
-    src: "/media/about/now-garden.jpg",
-    alt: "Diners at tables in the garden under coloured paper bunting at golden hour",
+    ...pick("nowGarden"),
     when: ["Now", "Ngayon"],
     name: ["The", "garden"],
     caption: "String lights and paper bunting over the tables.",
@@ -183,10 +183,10 @@ export function AboutPage() {
             <figure className={styles.storyFigure}>
               <div className={styles.frame}>
                 <Image
-                  src="/media/about/history-halloween-shopfront.jpg"
-                  alt="Halloween outside the original Bintang shopfront: two people in costume under the scalloped awning, which carries the old 01-284 1640 phone number"
-                  width={1600}
-                  height={968}
+                  src={halloween.src}
+                  alt={halloween.alt}
+                  width={halloween.width}
+                  height={halloween.height}
                   sizes="(width >= 900px) 60vw, 100vw"
                 />
               </div>
@@ -210,10 +210,10 @@ export function AboutPage() {
             <figure className={styles.storyFigure}>
               <div className={styles.frame}>
                 <Image
-                  src="/media/about/history-bamboo-dining-room.jpg"
-                  alt="Four people in aprons and everyday clothes smiling together in the old bamboo-walled dining room, a painted fan on the wall behind them"
-                  width={1600}
-                  height={1066}
+                  src={bamboo.src}
+                  alt={bamboo.alt}
+                  width={bamboo.width}
+                  height={bamboo.height}
                   sizes="(width >= 900px) 60vw, 100vw"
                 />
               </div>

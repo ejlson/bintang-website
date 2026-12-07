@@ -4,13 +4,14 @@
   height: 100svh;
   min-height: 640px;
   overflow: hidden;
-  background: var(--ink) url("/media/hero-poster.webp") center / cover no-repeat;
+  /* The posters come from the CMS, set on the element (HERO_POSTERS in Hero.tsx). */
+  background: var(--ink) var(--poster) center / cover no-repeat;
   color: var(--paper);
 }
 
 @media (max-aspect-ratio: 1/1) {
   .hero {
-    background-image: url("/media/hero-poster-portrait.webp");
+    background-image: var(--poster-portrait);
   }
 }
 

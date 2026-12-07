@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import Gallery from "@/app/gallery/page";
 import { BENTO, PHOTOS, type PhotoId, type Tile } from "@/lib/gallery";
+import { GALLERY_MEDIA } from "@/lib/media";
 import { motion } from "../vitest.setup";
 
 // Lenis is only created by the root layout; tests hand the viewer a fake one.
@@ -22,6 +23,8 @@ const shot = (alt: string) => screen.getByRole("button", { name: `Open photo: ${
 const dialog = () => screen.getByRole("dialog", { name: "Photo viewer" });
 const viewerImg = () => within(dialog()).getByRole("img");
 const galleryCss = () => readFileSync(join(process.cwd(), "components", "GalleryPage.module.css"), "utf8");
+/** The five stills that came from the journal set; the rest are film stills with clips. */
+const isJournal = (id: string) => id.startsWith("journal-");
 const tiles = () => PHOTOS.map((p) => BENTO[p.id as PhotoId]);
 
 /**
@@ -59,11 +62,23 @@ describe("Gallery data", () => {
   it("has 19 photos with unique ids: the 14 gallery photos and five from the journal", () => {
     expect(PHOTOS).toHaveLength(19);
     expect(new Set(PHOTOS.map((p) => p.id)).size).toBe(PHOTOS.length);
-    expect(PHOTOS.filter((p) => p.src.startsWith("/media/gallery/"))).toHaveLength(14);
-    expect(PHOTOS.filter((p) => p.src.startsWith("/media/journal/")).map((p) => p.src)).toEqual(
-      ["archive-family", "karaoke", "private-hire", "brunch", "garden"].map((f) => `/media/journal/${f}.jpg`),
+    expect(PHOTOS.filter((p) => !isJournal(p.id))).toHaveLength(14);
+    expect(PHOTOS.filter((p) => isJournal(p.id)).map((p) => p.id)).toEqual(
+      ["archive-family", "karaoke", "private-hire", "brunch", "garden"].map((f) => `journal-${f}`),
     );
     for (const p of PHOTOS) expect(p.alt.trim(), p.id).not.toBe("");
+  });
+
+  it("takes every photo from the CMS snapshot: its src, size, and name as the alt", () => {
+    for (const p of PHOTOS) {
+      const m = GALLERY_MEDIA[p.id];
+      expect(p.src, p.id).toBe(m.src);
+      expect(p.src, p.id).toMatch(/^\/cms-media\//);
+      expect([p.width, p.height], p.id).toEqual([m.width, m.height]);
+      expect(p.alt, p.id).toBe(m.name);
+      expect((p as { video?: string }).video, p.id).toBe(m.video);
+    }
+    expect(PHOTOS.map((p) => p.id).sort()).toEqual(Object.keys(GALLERY_MEDIA).sort());
   });
 
   it("points every photo at a file that exists under public/", () => {
@@ -108,8 +123,8 @@ describe("Gallery data", () => {
   it("gives each of the 14 film stills a looping clip beside it; the journal photos are stills", () => {
     for (const p of PHOTOS) {
       const v = (p as { video?: string }).video;
-      if (p.src.startsWith("/media/gallery/")) {
-        expect(v, p.id).toBe(p.src.replace(/\.jpg$/, ".mp4"));
+      if (!isJournal(p.id)) {
+        expect(v, p.id).toMatch(/^\/cms-media\/clip-[^/]+\.mp4$/);
         expect(existsSync(join(process.cwd(), "public", v!)), v).toBe(true);
       } else expect(v, p.id).toBeUndefined();
     }
@@ -224,7 +239,8 @@ describe("Gallery page", () => {
   it("plays the clip in the viewer too", () => {
     render(<Gallery />);
     fireEvent.click(shot("The garden at golden hour"));
-    expect(within(dialog()).getByTestId("loop-video")).toHaveAttribute("src", "/media/gallery/garden.mp4");
+    expect(within(dialog()).getByTestId("loop-video")).toHaveAttribute("src", GALLERY_MEDIA.garden.video);
+    expect(GALLERY_MEDIA.garden.video).toBeTruthy();
     fireEvent.click(within(dialog()).getByRole("button", { name: "Next photo" }));
     // The journal photo has no clip; the garden's layer stays underneath until the new one has opened.
     const layers = within(dialog()).getByTestId("flick-stage").querySelectorAll("[data-fresh] video");

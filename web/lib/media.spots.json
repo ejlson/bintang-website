@@ -1,0 +1,57 @@
+{
+  "_note": "Every photo and film spot the site takes from the CMS document bintangMedia (the Studio's schemaTypes/bintangMedia.ts), with the size each is saved at. scripts/pull-media.mjs reads it to crop and encode; lib/media.ts to type the snapshot. Field names are the Studio's; gallery keys are lib/gallery.ts ids. og: also saved as JPEG for link previews.",
+  "films": {
+    "heroFilm": { "width": 1920, "height": 1080, "og": true },
+    "heroFilmPortrait": { "width": 608, "height": 1080 },
+    "aboutThumb": { "width": 240, "height": 240 },
+    "aboutFilm": { "width": 720, "height": 1280 },
+    "karaokeFilm": { "width": 1920, "height": 1080, "og": true },
+    "karaokeFilmPortrait": { "width": 608, "height": 1080 }
+  },
+  "photos": {
+    "thenFirstShopfront": { "width": 720, "height": 1280 },
+    "thenDiningRoom": { "width": 720, "height": 1280 },
+    "nowKentishTownRoad": { "width": 720, "height": 1280 },
+    "nowGarden": { "width": 960, "height": 1200 },
+    "historyHalloweenShopfront": { "width": 1600, "height": 968, "og": true },
+    "historyBambooDiningRoom": { "width": 1600, "height": 1066, "og": true },
+    "privateHireRoom": { "width": 1600, "height": 900, "og": true },
+    "privateHireBuffet": { "width": 1600, "height": 900 }
+  },
+  "gallery": {
+    "garden": { "field": "galleryGarden", "shape": "landscape", "og": true },
+    "journal-archive-family": { "field": "galleryArchiveFamily", "shape": "tall" },
+    "shopfront": { "field": "galleryShopfront", "shape": "portrait" },
+    "friends": { "field": "galleryFriends", "shape": "landscape" },
+    "trays": { "field": "galleryTrays", "shape": "landscape", "og": true },
+    "journal-karaoke": { "field": "galleryKaraokeSinging", "shape": "tall" },
+    "summer": { "field": "gallerySummer", "shape": "landscape" },
+    "then-and-now": { "field": "galleryThenAndNow", "shape": "portrait" },
+    "spaghetti": { "field": "gallerySpaghetti", "shape": "landscape" },
+    "journal-private-hire": { "field": "galleryPrivateParty", "shape": "tall" },
+    "dining-room": { "field": "galleryDiningRoom", "shape": "portrait" },
+    "buffet": { "field": "galleryBuffet", "shape": "landscape" },
+    "bar": { "field": "galleryBar", "shape": "landscape" },
+    "family-album": { "field": "galleryFamilyAlbum", "shape": "portrait" },
+    "shopfront-1987": { "field": "galleryShopfront1987", "shape": "portrait" },
+    "karaoke-room": { "field": "galleryKaraokeRoom", "shape": "landscape" },
+    "singing": { "field": "gallerySinging", "shape": "landscape" },
+    "journal-brunch": { "field": "galleryBrunch", "shape": "tall" },
+    "journal-garden": { "field": "galleryBunting", "shape": "tall" }
+  },
+  "shapes": {
+    "landscape": { "photo": [1600, 900], "clip": [960, 540] },
+    "portrait": { "photo": [900, 1600], "clip": [540, 960] },
+    "tall": { "photo": [960, 1200], "clip": [768, 960] }
+  },
+  "limits": {
+    "filmMaxSeconds": 30,
+    "clipDefaultSeconds": 2,
+    "clipMinSeconds": 0.5,
+    "clipMaxSeconds": 5,
+    "clipFps": 25,
+    "filmMaxFps": 30,
+    "uploadMaxMB": 200,
+    "outputMaxMB": 20
+  }
+}

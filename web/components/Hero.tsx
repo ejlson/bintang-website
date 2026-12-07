@@ -1,16 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useChristmasLive } from "@/lib/useChristmasLive";
+import { FILMS } from "@/lib/media";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import { useSaveData } from "@/lib/useSaveData";
 import { ChristmasPromo } from "./ChristmasPromo";
 import { HomeTitle, introClasses } from "./HomeTitle";
 import styles from "./Hero.module.css";
 
-export const HERO_LANDSCAPE = "/media/hero-loop.mp4";
-export const HERO_PORTRAIT = "/media/hero-loop-portrait.mp4";
+// From the CMS (lib/media.ts): the Home films and the About thumbnail.
+export const HERO_LANDSCAPE = FILMS.heroFilm.src;
+export const HERO_PORTRAIT = FILMS.heroFilmPortrait.src;
+export const ABOUT_THUMB = FILMS.aboutThumb;
+/** The posters behind the film, as CSS custom properties Hero.module.css reads. */
+export const HERO_POSTERS = {
+  "--poster": `url("${FILMS.heroFilm.poster.src}")`,
+  "--poster-portrait": `url("${FILMS.heroFilmPortrait.poster.src}")`,
+} as CSSProperties;
 /** Must match the poster swap in Hero.module.css. */
 export const PORTRAIT_QUERY = "(max-aspect-ratio: 1/1)";
 
@@ -95,7 +103,7 @@ export function Hero() {
   }, []);
 
   return (
-    <section className={styles.hero} aria-labelledby="home-title">
+    <section className={styles.hero} style={HERO_POSTERS} aria-labelledby="home-title">
       <h1 id="home-title" className="sr-only">
         Welcome to Bintang — London’s oldest Filipino restaurant, Kentish Town
         since 1987
@@ -151,8 +159,8 @@ export function Hero() {
         >
           <video
             ref={thumbRef}
-            src="/media/about-thumb.mp4"
-            poster="/media/about-thumb-poster.webp"
+            src={ABOUT_THUMB.src}
+            poster={ABOUT_THUMB.poster.src}
             muted
             loop
             playsInline

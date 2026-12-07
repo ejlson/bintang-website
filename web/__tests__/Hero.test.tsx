@@ -5,7 +5,8 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { act as reactAct } from "react";
 import { renderToString } from "react-dom/server";
 import { hydrateRoot, type Root } from "react-dom/client";
-import { HERO_LANDSCAPE, HERO_PORTRAIT, Hero, PORTRAIT_QUERY } from "@/components/Hero";
+import { ABOUT_THUMB, HERO_LANDSCAPE, HERO_PORTRAIT, HERO_POSTERS, Hero, PORTRAIT_QUERY } from "@/components/Hero";
+import { FILMS } from "@/lib/media";
 import { CHRISTMAS_ENDS } from "@/lib/promo";
 import { fireMediaChange, mediaListeners, motion } from "../vitest.setup";
 
@@ -33,6 +34,9 @@ async function animate(seconds: number) {
 
 /** Let pending promise rejections (play().catch) settle inside act. */
 const flush = () => act(async () => {});
+
+/** `url("/x.webp")` -> "/x.webp". */
+const cssUrl = (v: string) => /^url\(\s*["']?([^"')]+)["']?\s*\)$/.exec(v.trim())?.[1];
 
 const heroCss = () => readFileSync(join(process.cwd(), "components", "Hero.module.css"), "utf8");
 
@@ -111,14 +115,17 @@ describe("Hero", () => {
     expect(v).toHaveAttribute("aria-hidden", "true");
     const sources = Array.from(v.querySelectorAll("source")).map((s) => [s.getAttribute("src"), s.getAttribute("media")]);
     expect(sources).toEqual([
-      ["/media/hero-loop-portrait.mp4", "(max-aspect-ratio: 1/1)"],
-      ["/media/hero-loop.mp4", null],
+      [FILMS.heroFilmPortrait.src, "(max-aspect-ratio: 1/1)"],
+      [FILMS.heroFilm.src, null],
     ]);
     expect([HERO_PORTRAIT, HERO_LANDSCAPE, PORTRAIT_QUERY]).toEqual([
-      "/media/hero-loop-portrait.mp4",
-      "/media/hero-loop.mp4",
+      FILMS.heroFilmPortrait.src,
+      FILMS.heroFilm.src,
       "(max-aspect-ratio: 1/1)",
     ]);
+    // The CMS films: the phone one is portrait, the other landscape.
+    expect(FILMS.heroFilmPortrait.height).toBeGreaterThan(FILMS.heroFilmPortrait.width);
+    expect(FILMS.heroFilm.width).toBeGreaterThan(FILMS.heroFilm.height);
     expect(v.querySelector('source[src*="720"]')).toBeNull();
   });
 
@@ -144,28 +151,52 @@ describe("Hero", () => {
     expect(thumbVideo().muted).toBe(true);
   });
 
-  it("only references media files that exist in public/ (markup and CSS posters)", () => {
+  it("only references media files that exist in public/ (markup and inline CSS posters)", () => {
     render(<Hero />);
     const markupUrls = Array.from(document.querySelectorAll("video, source")).flatMap((el) =>
       ["src", "poster"].map((a) => el.getAttribute(a)).filter((u): u is string => !!u),
     );
     expect(markupUrls).toHaveLength(4);
-    const cssUrls = Array.from(heroCss().matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/g), (m) => m[1]);
-    expect(cssUrls).toEqual(expect.arrayContaining(["/media/hero-poster.webp", "/media/hero-poster-portrait.webp"]));
-    for (const u of [...markupUrls, ...cssUrls]) expect(existsSync(join(process.cwd(), "public", u)), u).toBe(true);
+    const section = screen.getByRole("region", { name: /Welcome to Bintang/ });
+    const posterUrls = ["--poster", "--poster-portrait"].map((p) => cssUrl(section.style.getPropertyValue(p)));
+    expect(posterUrls).toEqual([FILMS.heroFilm.poster.src, FILMS.heroFilmPortrait.poster.src]);
+    // The stylesheet no longer names any file: the posters are all from the CMS.
+    expect(heroCss()).not.toMatch(/url\(/);
+    for (const u of [...markupUrls, ...posterUrls]) expect(existsSync(join(process.cwd(), "public", u!)), u!).toBe(true);
+  });
+
+  it("sets the CMS posters as inline custom properties, in the server HTML too", () => {
+    expect(HERO_POSTERS).toEqual({
+      "--poster": `url("${FILMS.heroFilm.poster.src}")`,
+      "--poster-portrait": `url("${FILMS.heroFilmPortrait.poster.src}")`,
+    });
+    const section = serverMarkup().querySelector("section")!;
+    expect(cssUrl(section.style.getPropertyValue("--poster"))).toBe(FILMS.heroFilm.poster.src);
+    expect(cssUrl(section.style.getPropertyValue("--poster-portrait"))).toBe(FILMS.heroFilmPortrait.poster.src);
+    // Each poster is its film's own still, the same size as the film.
+    for (const f of [FILMS.heroFilm, FILMS.heroFilmPortrait]) {
+      expect([f.poster.width, f.poster.height]).toEqual([f.width, f.height]);
+    }
   });
 
   it("swaps the CSS poster with the same orientation query the video uses", () => {
     const css = heroCss();
+    // The landscape poster is the default background.
+    expect(css.match(/\.hero \{[^}]*\}/)?.[0]).toMatch(/background:[^;]*var\(--poster\)/);
     const block = css.slice(css.indexOf(`@media ${PORTRAIT_QUERY}`));
     expect(block).not.toBe(css); // the query is present
-    expect(block.slice(0, block.indexOf("}"))).toContain('url("/media/hero-poster-portrait.webp")');
+    expect(block.slice(0, block.indexOf("}"))).toMatch(/background-image:\s*var\(--poster-portrait\)/);
   });
 
   it("gives the thumbnail video its own poster", () => {
     render(<Hero />);
-    expect(thumbVideo()).toHaveAttribute("poster", "/media/about-thumb-poster.webp");
-    expect(thumbVideo()).toHaveAttribute("src", "/media/about-thumb.mp4");
+    expect(thumbVideo()).toHaveAttribute("poster", FILMS.aboutThumb.poster.src);
+    expect(thumbVideo()).toHaveAttribute("src", FILMS.aboutThumb.src);
+    expect(ABOUT_THUMB).toBe(FILMS.aboutThumb);
+    expect(FILMS.aboutThumb.poster.src).not.toBe(FILMS.heroFilm.poster.src);
+    for (const u of [FILMS.aboutThumb.src, FILMS.aboutThumb.poster.src]) {
+      expect(existsSync(join(process.cwd(), "public", u)), u).toBe(true);
+    }
   });
 
   it("plays both videos on mount when motion is allowed", () => {

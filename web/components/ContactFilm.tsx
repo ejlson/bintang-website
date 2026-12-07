@@ -3,10 +3,12 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import { useSaveData } from "@/lib/useSaveData";
+import { FILMS } from "@/lib/media";
 import styles from "./ContactPage.module.css";
 
-export const CONTACT_FILM = "/media/hero-loop-portrait.mp4";
-export const CONTACT_FILM_POSTER = "/media/hero-poster-portrait.webp";
+// The Home phone film, from the CMS (lib/media.ts).
+export const CONTACT_FILM = FILMS.heroFilmPortrait.src;
+export const CONTACT_FILM_POSTER = FILMS.heroFilmPortrait.poster.src;
 
 /** The column the film sits in is hidden at 900px and below (ContactPage.module.css). */
 const SHOWN = "(min-width: 901px)";

@@ -3,10 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import { useSaveData } from "@/lib/useSaveData";
+import { FILMS } from "@/lib/media";
 import styles from "./AboutPage.module.css";
 
-export const ABOUT_FILM = "/media/about/film.mp4";
-export const ABOUT_FILM_POSTER = "/media/about/film-poster.webp";
+// From the CMS (lib/media.ts).
+export const ABOUT_FILM = FILMS.aboutFilm.src;
+export const ABOUT_FILM_POSTER = FILMS.aboutFilm.poster.src;
 
 /**
  * The then-and-now film: muted, looping, portrait. Like the Home hero and the

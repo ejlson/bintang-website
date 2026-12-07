@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { PHOTOS_BY_SPOT } from "@/lib/media";
 import { groupCancellation, hirePackages, largeGroups, SERVICE_CHARGE } from "@/lib/privateHire";
 import { site } from "@/lib/site";
 import { FitTitle } from "./FitTitle";
@@ -58,8 +59,8 @@ export function PrivateHirePage() {
           </h2>
           <div className={styles.photo}>
             <Image
-              src="/media/gallery/karaoke-room.jpg"
-              alt="Guests singing karaoke in Bintang’s lower ground floor"
+              src={PHOTOS_BY_SPOT.privateHireRoom.src}
+              alt={PHOTOS_BY_SPOT.privateHireRoom.alt}
               fill
               loading="eager"
               sizes="(width > 1000px) 48vw, 96vw"
@@ -94,8 +95,8 @@ export function PrivateHirePage() {
           </h2>
           <div className={styles.photo}>
             <Image
-              src="/media/gallery/buffet.jpg"
-              alt="Guests serving themselves from trays of Filipino food"
+              src={PHOTOS_BY_SPOT.privateHireBuffet.src}
+              alt={PHOTOS_BY_SPOT.privateHireBuffet.alt}
               fill
               sizes="(width > 1000px) 48vw, 96vw"
             />

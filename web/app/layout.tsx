@@ -4,6 +4,7 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 import { INTRO_SCRIPT } from "@/lib/homeIntro";
 import { BOOKING_URL } from "@/lib/nav";
 import { HOME_IMAGE, HOME_TITLE, jsonLdHtml, ogBase, SITE_DESCRIPTION, SITE_URL } from "@/lib/seo";
+import { GALLERY_MEDIA, ogJpg, PHOTOS_BY_SPOT } from "@/lib/media";
 import { hours, site, socials } from "@/lib/site";
 import "lenis/dist/lenis.css";
 import "./globals.css";
@@ -43,9 +44,9 @@ const restaurantJsonLd = {
   telephone: site.phoneIntl,
   email: site.email,
   image: [
-    `${SITE_URL}/media/hero-poster.jpg`,
-    `${SITE_URL}/media/gallery/garden.jpg`,
-    `${SITE_URL}/media/about/history-bamboo-dining-room.jpg`,
+    `${SITE_URL}${HOME_IMAGE.url}`,
+    `${SITE_URL}${ogJpg(GALLERY_MEDIA.garden)}`,
+    `${SITE_URL}${ogJpg(PHOTOS_BY_SPOT.historyBambooDiningRoom)}`,
   ],
   servesCuisine: ["Filipino", "Asian"],
   priceRange: site.priceRange,

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { jsonLdHtml, menuJsonLd, pageMeta } from "@/lib/seo";
+import { jsonLdHtml, menuJsonLd, ogImage, pageMeta } from "@/lib/seo";
+import { GALLERY_MEDIA } from "@/lib/media";
 import { MenuPage } from "@/components/MenuPage";
 
 export const metadata: Metadata = pageMeta({
@@ -7,7 +8,7 @@ export const metadata: Metadata = pageMeta({
   title: "Filipino menu & weekend brunch in Kentish Town",
   description:
     "Bintang’s Filipino menu in Kentish Town, London: sharing plates like kare-kare and sisig, weekend brunch with silogs and bottomless drinks, and ube desserts.",
-  image: { url: "/media/gallery/trays.jpg", width: 1600, height: 900, alt: "Trays from the Bintang kitchen, topped with lemon" },
+  image: ogImage(GALLERY_MEDIA.trays),
 });
 
 export default function Page() {

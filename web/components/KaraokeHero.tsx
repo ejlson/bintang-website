@@ -1,13 +1,20 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { FILMS } from "@/lib/media";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import { useSaveData } from "@/lib/useSaveData";
 import { Subtitles } from "./Subtitles";
 import styles from "./KaraokePage.module.css";
 
-export const KARAOKE_LANDSCAPE = "/media/karaoke/karaoke-loop.mp4";
-export const KARAOKE_PORTRAIT = "/media/karaoke/karaoke-loop-portrait.mp4";
+// From the CMS (lib/media.ts).
+export const KARAOKE_LANDSCAPE = FILMS.karaokeFilm.src;
+export const KARAOKE_PORTRAIT = FILMS.karaokeFilmPortrait.src;
+/** The posters behind the film, as CSS custom properties KaraokePage.module.css reads. */
+export const KARAOKE_POSTERS = {
+  "--poster": `url("${FILMS.karaokeFilm.poster.src}")`,
+  "--poster-portrait": `url("${FILMS.karaokeFilmPortrait.poster.src}")`,
+} as CSSProperties;
 /** Must match the poster swap in KaraokePage.module.css. */
 const PORTRAIT_QUERY = "(max-aspect-ratio: 1/1)";
 
@@ -95,7 +102,7 @@ export function KaraokeHero() {
   }, []);
 
   return (
-    <section className={styles.hero} aria-label="Karaoke at Bintang">
+    <section className={styles.hero} style={KARAOKE_POSTERS} aria-label="Karaoke at Bintang">
       {/* No poster attribute: the orientation-aware background on .hero shows through until a frame arrives. */}
       <video
         ref={ref}

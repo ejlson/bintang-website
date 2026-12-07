@@ -1,0 +1,251 @@
+{
+  "films": {
+    "heroFilm": {
+      "src": "/cms-media/film-87ed2dbe4b05-183afb7faca37f0b.mp4",
+      "width": 1920,
+      "height": 1080,
+      "poster": {
+        "src": "/cms-media/df23ede8ca9ee574-02022cb1b1f527bf.webp",
+        "width": 1920,
+        "height": 1080,
+        "jpg": "/cms-media/df23ede8ca9ee574-02022cb1b1f527bf.jpg"
+      }
+    },
+    "heroFilmPortrait": {
+      "src": "/cms-media/film-5c4488579670-c3681e24544b292a.mp4",
+      "width": 608,
+      "height": 1080,
+      "poster": {
+        "src": "/cms-media/a433c353dfb10005-62cdf8b3cb6ddadc.webp",
+        "width": 608,
+        "height": 1080
+      }
+    },
+    "aboutThumb": {
+      "src": "/cms-media/film-34abf7abafaa-96e5fb6c3f8d5218.mp4",
+      "width": 240,
+      "height": 240,
+      "poster": {
+        "src": "/cms-media/ba1e0a387f2e1521-e33a7480781b869f.webp",
+        "width": 240,
+        "height": 240
+      }
+    },
+    "aboutFilm": {
+      "src": "/cms-media/film-a690ef4d3662-de1dc4159f29c4f0.mp4",
+      "width": 720,
+      "height": 1280,
+      "poster": {
+        "src": "/cms-media/1ece5891fba04b47-60065dd7c45c38a3.webp",
+        "width": 720,
+        "height": 1280
+      }
+    },
+    "karaokeFilm": {
+      "src": "/cms-media/film-f838580472a4-9db57055e3f32109.mp4",
+      "width": 1920,
+      "height": 1080,
+      "poster": {
+        "src": "/cms-media/26a9568c8bc256a7-f15b102f7ca14c28.webp",
+        "width": 1920,
+        "height": 1080,
+        "jpg": "/cms-media/26a9568c8bc256a7-f15b102f7ca14c28.jpg"
+      }
+    },
+    "karaokeFilmPortrait": {
+      "src": "/cms-media/film-148515e6e0ac-8c2c05ac4e828b84.mp4",
+      "width": 608,
+      "height": 1080,
+      "poster": {
+        "src": "/cms-media/716d81b7fd4a2edb-ca8f67849256aadc.webp",
+        "width": 608,
+        "height": 1080
+      }
+    }
+  },
+  "photos": {
+    "thenFirstShopfront": {
+      "src": "/cms-media/4e6fe064e10da1aa-0787fbf08ab8ebd7.webp",
+      "width": 720,
+      "height": 1280,
+      "alt": "An old photograph of the first Bintang shopfront with its scalloped awning, held up in the garden"
+    },
+    "thenDiningRoom": {
+      "src": "/cms-media/f33fc02f897a7dcf-fa089389ee939d59.webp",
+      "width": 720,
+      "height": 1280,
+      "alt": "An old photograph of the original dining room hung with bunting"
+    },
+    "nowKentishTownRoad": {
+      "src": "/cms-media/7abadac554b25d94-9252f2a85e767ea6.webp",
+      "width": 720,
+      "height": 1280,
+      "alt": "The Bintang shopfront on Kentish Town Road today, with its red neon sign"
+    },
+    "nowGarden": {
+      "src": "/cms-media/4922f0fab9b7eb5b-56eb0a853226520b.webp",
+      "width": 960,
+      "height": 1200,
+      "alt": "Diners at tables in the garden under coloured paper bunting at golden hour"
+    },
+    "historyHalloweenShopfront": {
+      "src": "/cms-media/9bab7cabb33d161a-ffd56e05d3058b6a.webp",
+      "width": 1600,
+      "height": 968,
+      "jpg": "/cms-media/9bab7cabb33d161a-ffd56e05d3058b6a.jpg",
+      "alt": "Halloween outside the original Bintang shopfront: two people in costume under the scalloped awning, which carries the old 01-284 1640 phone number"
+    },
+    "historyBambooDiningRoom": {
+      "src": "/cms-media/ad859dc372b3d6e7-f398518859f6b2af.webp",
+      "width": 1600,
+      "height": 1066,
+      "jpg": "/cms-media/ad859dc372b3d6e7-f398518859f6b2af.jpg",
+      "alt": "Four people in aprons and everyday clothes smiling together in the old bamboo-walled dining room, a painted fan on the wall behind them"
+    },
+    "privateHireRoom": {
+      "src": "/cms-media/8078de937f033fb8-3fc260407a02ebd1.webp",
+      "width": 1600,
+      "height": 900,
+      "jpg": "/cms-media/8078de937f033fb8-3fc260407a02ebd1.jpg",
+      "alt": "Guests singing karaoke in Bintang’s lower ground floor"
+    },
+    "privateHireBuffet": {
+      "src": "/cms-media/b9d09fb65cfa3d67-6a6e88a6eae4f44d.webp",
+      "width": 1600,
+      "height": 900,
+      "alt": "Guests serving themselves from trays of Filipino food"
+    }
+  },
+  "gallery": {
+    "garden": {
+      "src": "/cms-media/2bb6da551cf35929-b6e04eb9002616b4.webp",
+      "width": 1600,
+      "height": 900,
+      "jpg": "/cms-media/2bb6da551cf35929-b6e04eb9002616b4.jpg",
+      "name": "The garden at golden hour",
+      "video": "/cms-media/clip-9c600de98f71-29f8255227b75bc7.mp4"
+    },
+    "journal-archive-family": {
+      "src": "/cms-media/026724e548b12404-6cc547bc86132aba.webp",
+      "width": 960,
+      "height": 1200,
+      "name": "Two of the family, from an old photo"
+    },
+    "shopfront": {
+      "src": "/cms-media/80a2494d24472a89-d1b0e93eb83ffc47.webp",
+      "width": 900,
+      "height": 1600,
+      "name": "The shopfront on Kentish Town Road today",
+      "video": "/cms-media/clip-35fa6d0bd614-4649af5f1c47c9f1.mp4"
+    },
+    "friends": {
+      "src": "/cms-media/9c21106583b0732a-477824c8f0e3aa73.webp",
+      "width": 1600,
+      "height": 900,
+      "name": "Friends at a garden table",
+      "video": "/cms-media/clip-7e7a1cd6ee1a-30ede1e45d686e42.mp4"
+    },
+    "trays": {
+      "src": "/cms-media/2857f6d92a5620b7-f9588fc8c81be88a.webp",
+      "width": 1600,
+      "height": 900,
+      "jpg": "/cms-media/2857f6d92a5620b7-f9588fc8c81be88a.jpg",
+      "name": "Trays from the kitchen, topped with lemon",
+      "video": "/cms-media/clip-3279c62c4b82-82abc8bd65c78df2.mp4"
+    },
+    "journal-karaoke": {
+      "src": "/cms-media/d9aeaf0063e44c81-b26b51184c17820b.webp",
+      "width": 960,
+      "height": 1200,
+      "name": "Singing in the karaoke room"
+    },
+    "summer": {
+      "src": "/cms-media/23c9ffa73f9fae6d-ca044d5490cb8d95.webp",
+      "width": 1600,
+      "height": 900,
+      "name": "A full garden on a summer evening",
+      "video": "/cms-media/clip-ce6fd88b4c31-609cf821a76711ff.mp4"
+    },
+    "then-and-now": {
+      "src": "/cms-media/79fa9138dcd970a8-2de83f734c7e85f8.webp",
+      "width": 900,
+      "height": 1600,
+      "name": "Then and now: the old dining room at today’s shopfront",
+      "video": "/cms-media/clip-c5b8e9522cef-91b2e269671bda10.mp4"
+    },
+    "spaghetti": {
+      "src": "/cms-media/00cb23b0e31d9bf9-5efe0ce05fd4930d.webp",
+      "width": 1600,
+      "height": 900,
+      "name": "Filipino spaghetti, topped with cheese",
+      "video": "/cms-media/clip-490063f55b80-c6f44c1a50da82d1.mp4"
+    },
+    "journal-private-hire": {
+      "src": "/cms-media/f8409741cc134daa-94b46b9de220d83d.webp",
+      "width": 960,
+      "height": 1200,
+      "name": "A private party downstairs"
+    },
+    "dining-room": {
+      "src": "/cms-media/7b491eca1821b5f6-357227ef6bf85b82.webp",
+      "width": 900,
+      "height": 1600,
+      "name": "The dining room, years ago",
+      "video": "/cms-media/clip-339c79770127-e37f573cd0cf10df.mp4"
+    },
+    "buffet": {
+      "src": "/cms-media/b9d09fb65cfa3d67-6a6e88a6eae4f44d.webp",
+      "width": 1600,
+      "height": 900,
+      "name": "A buffet for a private party",
+      "video": "/cms-media/clip-ab7d08018c4b-94d5139526ce2790.mp4"
+    },
+    "bar": {
+      "src": "/cms-media/4da2661f40873c60-ebe45e9b8d33a542.webp",
+      "width": 1600,
+      "height": 900,
+      "name": "Behind the bar",
+      "video": "/cms-media/clip-e196f20bb468-771853923d7ad183.mp4"
+    },
+    "family-album": {
+      "src": "/cms-media/01209483302bb715-cef03847f5324522.webp",
+      "width": 900,
+      "height": 1600,
+      "name": "The family, from the album, in the garden today",
+      "video": "/cms-media/clip-5bfd74a687fa-9147e93ee064b2d7.mp4"
+    },
+    "shopfront-1987": {
+      "src": "/cms-media/5dd9bc2e7d5284a9-5da68678dc73b900.webp",
+      "width": 900,
+      "height": 1600,
+      "name": "The original shopfront",
+      "video": "/cms-media/clip-b7ad02aa9346-e322e38bb31a3fbd.mp4"
+    },
+    "karaoke-room": {
+      "src": "/cms-media/8078de937f033fb8-3fc260407a02ebd1.webp",
+      "width": 1600,
+      "height": 900,
+      "name": "The karaoke room, full",
+      "video": "/cms-media/clip-3f1f85b701c3-20c841807886de92.mp4"
+    },
+    "singing": {
+      "src": "/cms-media/53e468f715658b72-d262acb3ba111abc.webp",
+      "width": 1600,
+      "height": 900,
+      "name": "A young guest in the karaoke room",
+      "video": "/cms-media/clip-68068c9b5141-334ed8bd445d743f.mp4"
+    },
+    "journal-brunch": {
+      "src": "/cms-media/f51952812fd3918f-ffa912e3dcaa0fdc.webp",
+      "width": 960,
+      "height": 1200,
+      "name": "Weekend brunch at the buffet"
+    },
+    "journal-garden": {
+      "src": "/cms-media/4922f0fab9b7eb5b-56eb0a853226520b.webp",
+      "width": 960,
+      "height": 1200,
+      "name": "Under the bunting in the garden"
+    }
+  }
+}
