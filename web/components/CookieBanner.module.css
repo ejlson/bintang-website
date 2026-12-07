@@ -1,0 +1,306 @@
+/* Cookie banner and the privacy page's withdrawal control (components/CookieBanner,
+   SPEC.md › Cookies and analytics). Both sit on deep red, so the pills are paper
+   with red ink; --btn-fill / --btn-ink let one pill serve both. */
+
+.banner {
+  --btn-fill: var(--paper-raised);
+  --btn-ink: var(--red-deep);
+
+  position: fixed;
+  left: 20px;
+  bottom: clamp(16px, 3vh, 28px);
+  /* Over the page, header (10) and hero controls; under the phone menu (50),
+     the Christmas pop-up (55) and the photo viewers (58, 60). */
+  z-index: 40;
+  /* Its own layer in page changes, held under the outgoing page (globals.css),
+     so the wipe uncovers it with the new page. */
+  view-transition-name: consent-banner;
+
+  width: min(420px, calc(100vw - 40px));
+  padding: clamp(10px, 1.2vw, 14px);
+  border-radius: 16px;
+
+  /* A tinted wash under the blur keeps the text's contrast whatever is behind.
+     88%, measured: the lightest ground on the site is the Journal's newsprint
+     #f7f1ea, and paper-raised text on 88% red-deep over it is 4.80:1 (over
+     paper-raised itself 4.83:1; over the dark films about 6.8:1). 85% was
+     4.60 and 72% (Maginhawa's figure) only 3.6, as this red is lighter than
+     Maginhawa's maroon. */
+  background: color-mix(in srgb, var(--red-deep) 88%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid color-mix(in srgb, var(--paper-raised) 20%, transparent);
+  box-shadow:
+    0 1px 2px rgb(14 11 10 / 0.06),
+    0 3px 6px -2px rgb(14 11 10 / 0.08),
+    0 8px 14px -6px rgb(14 11 10 / 0.12),
+    0 16px 28px -14px rgb(14 11 10 / 0.16);
+
+  color: var(--paper-raised);
+  animation: rise 0.45s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+/* No glass: the wash goes opaque (5.76:1) rather than leaving type on film. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .banner {
+    background: var(--red-deep);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner {
+    animation: none;
+  }
+}
+
+.text {
+  margin: 0 0 clamp(10px, 1.2vw, 14px);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--paper-raised);
+}
+
+.link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--paper-raised);
+  outline-offset: 2px;
+}
+
+/* Three equal tracks: Accept and Decline are the same width as well as the same
+   style, whatever their word lengths. */
+.actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.button {
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--btn-ink);
+  background: var(--btn-fill);
+  /* Transparent at rest, so the outlined pill is the same height. */
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0.72em 0.6em;
+  cursor: pointer;
+  box-shadow: inset 0 2px 12px rgb(60 8 12 / 0.14);
+  transition: box-shadow 0.44s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.button:hover:not(:disabled) {
+  box-shadow: inset 0 4px 18px rgb(60 8 12 / 0.3);
+}
+
+.button:active:not(:disabled) {
+  box-shadow: inset 0 6px 24px rgb(60 8 12 / 0.45);
+  transition-duration: 0.16s;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--btn-fill);
+  outline-offset: 3px;
+}
+
+/* The control disables the option already in force; the sentence above it says
+   the state in words, so the dimming isn't the only signal. */
+.button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Preferences / Save only. It opens the detail rather than answering, so it may
+   look quieter. Never put this on Accept or Decline. */
+.buttonOutline {
+  background: transparent;
+  color: var(--btn-fill);
+  border-color: currentColor;
+  box-shadow: none;
+}
+
+.buttonOutline:hover:not(:disabled) {
+  background: var(--btn-fill);
+  color: var(--btn-ink);
+  box-shadow: none;
+}
+
+.buttonOutline:active:not(:disabled) {
+  box-shadow: inset 0 4px 18px rgb(60 8 12 / 0.3);
+}
+
+/* × top-left, as on the Maginhawa card. Its label says "without accepting". */
+.close {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-bottom: 8px;
+  padding: 0;
+  background: transparent;
+  color: var(--paper-raised);
+  border: 1px solid color-mix(in srgb, var(--paper-raised) 40%, transparent);
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    background-color 0.26s cubic-bezier(0.23, 1, 0.32, 1),
+    color 0.26s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.close svg {
+  width: 12px;
+  height: 12px;
+}
+
+.close:hover {
+  background: var(--paper-raised);
+  color: var(--red-deep);
+}
+
+.close:focus-visible {
+  outline: 2px solid var(--paper-raised);
+  outline-offset: 3px;
+}
+
+.prefs {
+  margin: 0 0 clamp(10px, 1.2vw, 14px);
+  border-top: 1px solid color-mix(in srgb, var(--paper-raised) 20%, transparent);
+}
+
+.pref {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--paper-raised) 20%, transparent);
+}
+
+/* The label wraps the box, so the name is part of the hit area (WCAG 2.5.8). */
+.prefRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.prefName {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--paper-raised);
+}
+
+/* Full strength, not softened: on this red even full-strength paper only just
+   clears 4.5:1 (see .banner). */
+.prefNote {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--paper-raised);
+}
+
+.checkbox {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  accent-color: var(--paper-raised);
+  cursor: pointer;
+}
+
+.checkbox:disabled {
+  cursor: default;
+}
+
+.checkbox:focus-visible {
+  outline: 2px solid var(--paper-raised);
+  outline-offset: 2px;
+}
+
+/* Home: the hero's pause button (Hero.module.css .pause, the film's only
+   control, WCAG 2.2.2) sits in the bottom-left corner: 44px tall, 20px up at
+   768px and wider, 24px up below that, so its top is at most 68px up. The
+   card (and the phone sheet) sits 12px clear above it. Like the bauble rule
+   below, it holds while the hero is in the page, not only while the button is
+   in view. Before the phone rules, so the bauble's 112px wins there. */
+:global(html:has([data-hero-pause])) .banner {
+  bottom: 80px;
+}
+
+/* Phones: a full-width sheet at the foot. 560px, not narrower, so the corner
+   card never reaches the Christmas bauble (right: 10px, 72px wide at 75%). */
+@media (max-width: 560px) {
+  .banner {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    width: auto;
+  }
+
+  /* Home at Christmas: the bauble hangs in the bottom-right corner
+     (ChristmasPromo.module.css: 16px up, 116px tall at 75% = 87px), so the
+     sheet sits clear above it. */
+  :global(html:has([data-promo-mini])) .banner {
+    bottom: 112px;
+  }
+}
+
+/* ---------- The withdrawal control, on the privacy page's red ---------- */
+
+.control {
+  --btn-fill: var(--paper-raised);
+  --btn-ink: var(--red-deep);
+
+  margin: 16px 0 12px;
+  padding: clamp(10px, 1.2vw, 14px);
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 16px;
+}
+
+/* Two classes, to win over the privacy page's `.section p` (serif, 18px). */
+.control .controlState {
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+/* A settings row in a document, not two answers to a question: pills size to their words. */
+.control .actions {
+  grid-template-columns: auto auto;
+  justify-content: start;
+}
+
+.control .controlNote {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.controlRow {
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+}
+
+.controlRow:last-of-type {
+  border-bottom: none;
+  margin-bottom: 0;
+}

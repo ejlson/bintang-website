@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import { CookieBanner } from "@/components/CookieBanner";
+import { GoogleTag } from "@/components/GoogleTag";
 import { HistoryWipe } from "@/components/PageTransition";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { INTRO_SCRIPT } from "@/lib/homeIntro";
@@ -96,6 +98,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <HistoryWipe />
         <SmoothScroll />
+        {/* Google Analytics loads only after Accept on the cookie banner (lib/consent). */}
+        <GoogleTag />
+        <CookieBanner />
         {children}
         {/* The soft dark fade at the edges of the screen, on every page (globals.css). */}
         <div className="vignette" aria-hidden="true" />

@@ -257,7 +257,7 @@ describe("Gallery page", () => {
     expect(rule).toMatch(/z-index: 2/);
     // Its own transition layer, above both pages and not animated, so it never pops in.
     expect(rule).toMatch(/view-transition-name: vignette/);
-    expect(css).toMatch(/::view-transition-group\(vignette\) \{[^}]*z-index: 3;[^}]*animation: none/);
+    expect(css).toMatch(/::view-transition-group\(vignette\) \{[^}]*z-index: 4;[^}]*animation: none/);
     expect(css).toMatch(/::view-transition-old\(vignette\) \{[^}]*display: none/);
     const layout = readFileSync(join(process.cwd(), "app", "layout.tsx"), "utf8");
     expect(layout).toMatch(/<div className="vignette" aria-hidden="true" \/>/);

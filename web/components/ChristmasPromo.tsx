@@ -9,6 +9,8 @@ import {
   CHRISTMAS_MINI,
   CHRISTMAS_PROMO_KEY,
   PROMO_DELAY_MS,
+  promoSeen,
+  setPromoOpen,
 } from "@/lib/promo";
 import { getLenis } from "./SmoothScroll";
 import styles from "./ChristmasPromo.module.css";
@@ -74,6 +76,12 @@ export function ChristmasPromo({
     if (returnFocus) miniRef.current?.focus();
   }, []);
 
+  // Tell the cookie banner (lib/promo): it stays hidden until the pop-up has faded out.
+  useEffect(() => {
+    setPromoOpen(open || leaving);
+  }, [open, leaving]);
+  useEffect(() => () => setPromoOpen(false), []);
+
   useEffect(() => {
     if (!leaving) return;
     const t = window.setTimeout(() => setLeaving(false), LEAVE_MS);
@@ -82,11 +90,8 @@ export function ChristmasPromo({
 
   // Open by itself once per visit, once the title intro is out of the way.
   useEffect(() => {
-    try {
-      if (sessionStorage.getItem(CHRISTMAS_PROMO_KEY)) return;
-    } catch {
-      return; // Storage blocked: it couldn't stop reopening on every visit to Home, so leave it to the mini.
-    }
+    // Storage blocked counts as seen: it couldn't stop reopening on every visit to Home, so leave it to the mini.
+    if (promoSeen()) return;
     let timer = 0;
     const attempt = () => {
       if (seenRef.current) return; // Already opened from the mini.
@@ -160,6 +165,7 @@ export function ChristmasPromo({
         ref={miniRef}
         type="button"
         className={`${styles.mini} ${hudClassName}`}
+        data-promo-mini
         data-still={still || undefined}
         aria-haspopup="dialog"
         aria-label="Christmas at Bintang: see the offer"

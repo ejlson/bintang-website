@@ -143,7 +143,7 @@ video {
 
 /* The vignette (above) stays exactly where it is, over both pages. */
 ::view-transition-group(vignette) {
-  z-index: 3;
+  z-index: 4;
   animation: none;
 }
 ::view-transition-old(vignette) {
@@ -155,10 +155,23 @@ video {
 
 /* Outgoing page above, incoming page below and shown as-is (no crossfade). */
 ::view-transition-group(.page-out) {
-  z-index: 2;
+  z-index: 3;
 }
 ::view-transition-group(.page-under) {
   z-index: 1;
+}
+
+/* The cookie banner (components/CookieBanner) stays still between the two
+   pages: under the outgoing one, so the wipe uncovers it with the new page. */
+::view-transition-group(consent-banner) {
+  z-index: 2;
+  animation: none;
+}
+::view-transition-old(consent-banner) {
+  display: none;
+}
+::view-transition-new(consent-banner) {
+  animation: none;
 }
 ::view-transition-new(.page-under) {
   animation: none;

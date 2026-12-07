@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { BOOKING_URL } from "@/lib/nav";
 import { site } from "@/lib/site";
+import { ConsentControl } from "./CookieBanner";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 import styles from "./PrivacyPage.module.css";
@@ -54,11 +55,61 @@ export const privacySections: Section[] = [
     id: "in-your-browser",
     title: "In your browser",
     body: (
-      <p>
-        This site sets no cookies. It keeps two small notes in your browser’s session storage: whether you’ve already
-        seen the opening animation, and where you were on a page so the back button returns you there. They contain
-        nothing about you, are never sent to us, and are cleared when you close the tab.
-      </p>
+      <>
+        <p>
+          Unless you agree to analytics (below), this site sets no cookies. It keeps a few small notes in your
+          browser’s session storage: whether you’ve already seen the opening animation and, this Christmas, our
+          Christmas pop-up; where you were on a page, so the back button returns you there; and whether you closed the
+          cookie banner without choosing. They contain nothing about you, are never sent to us, and are cleared when
+          you close the tab.
+        </p>
+        <p>
+          Your cookie choice is kept in your browser’s local storage, so we can remember it without setting a cookie.
+          It is never sent to us and stays until you change it or clear your browser’s data.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "cookies-and-analytics",
+    title: "Cookies and analytics",
+    body: (
+      <>
+        <p>
+          We use Google Analytics, and only if you agree to it. Nothing is measured and no analytics cookie is set
+          until you choose “Accept” on the cookie banner, tick Analytics under “Preferences” and save, or use “Turn
+          on” at the end of this section. If you
+          decline, or close the banner, the Google Analytics script is never loaded, so your browser makes no request
+          to Google for it.
+        </p>
+        <p>If you accept, Google Analytics sets two cookies:</p>
+        <ul className={styles.list}>
+          <li>
+            <strong>_ga</strong>: tells one browser from another, so a returning visit isn’t counted as a new person.
+            Expires after 2 years.
+          </li>
+          <li>
+            <strong>_ga_&lt;container-id&gt;</strong>: keeps the state of your current visit. Expires after 2 years.
+          </li>
+        </ul>
+        <p>
+          We use it to see which pages are visited and how people find their way around the site, never to identify
+          you. We have not enabled Google Signals, advertising features or remarketing, and Google Analytics doesn’t
+          receive your name, your email address or anything you tell us.
+        </p>
+        <p>
+          Google Analytics is run by Google LLC, which may process this data in the United States. For visitors in the
+          UK, that transfer is covered by the UK’s data bridge with the US and Google’s standard contractual clauses.
+          Google Analytics keeps the detailed, visitor-level data for no longer than 14 months and then deletes it;
+          after that only totals with no individual visitor in them remain in our reports.
+        </p>
+        <p>
+          Our lawful basis for this is your consent. You can withdraw it at any time, as easily as you gave it, with
+          the control below; that stops any further measurement straight away and removes this site’s analytics
+          cookies from your browser.
+        </p>
+        <ConsentControl />
+      </>
     ),
   },
   {
@@ -96,8 +147,8 @@ export const privacySections: Section[] = [
     title: "Who else sees it",
     body: (
       <p>
-        We never sell your data or use it for marketing. Cloudflare, Adobe and Google (who runs our email) process data
-        for the purposes above. Some of them work outside the UK; they rely on the safeguards UK law requires for
+        We never sell your data or use it for marketing. Cloudflare, Adobe and Google (who runs our email and, if you
+        accept analytics cookies, Google Analytics) process data for the purposes above. Some of them work outside the UK; they rely on the safeguards UK law requires for
         international transfers.
       </p>
     ),
@@ -127,8 +178,8 @@ export const privacySections: Section[] = [
     title: "Changes",
     body: (
       <p>
-        We don’t use analytics. If we ever add analytics or anything else that collects data, we’ll update this page
-        first.
+        We use analytics only with your consent (see “Cookies and analytics”). If we ever add anything else that
+        collects data, we’ll update this page first.
       </p>
     ),
   },
@@ -146,12 +197,12 @@ export function PrivacyPage() {
       <SiteHeader variant="page" tone="paper" mark="paper" />
       <div className={styles.wrap}>
         <p className={styles.kicker}>
-          UK GDPR · Last updated 24 November 2026
+          UK GDPR · Last updated 7 December 2026
         </p>
         <h1 className={styles.title}>Privacy notice</h1>
         <p className={styles.lede}>
-          This website has no forms, no tracking and sets no cookies. Below is everything it does with your data, and
-          what we do when you get in touch.
+          This website has no forms, and it sets cookies only if you agree to Google Analytics. Below is everything it
+          does with your data, and what we do when you get in touch.
         </p>
 
         <div className={styles.columns}>
