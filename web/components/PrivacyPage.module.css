@@ -132,3 +132,11 @@
   font-size: 12px;
   letter-spacing: 0.08em;
 }
+
+.list {
+  margin: 0 0 12px;
+  padding-left: 1.2em;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.6;
+}

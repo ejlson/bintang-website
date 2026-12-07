@@ -17,6 +17,41 @@ export function isChristmasLive(now: number = Date.now()) {
 /** sessionStorage: set once the pop-up has opened by itself this visit. */
 export const CHRISTMAS_PROMO_KEY = "bintang-xmas-2026";
 
+/**
+ * Has the pop-up already opened this visit? Blocked storage counts as yes:
+ * the pop-up can't remember it was seen, so it never opens by itself then.
+ */
+export function promoSeen(): boolean {
+  try {
+    return Boolean(sessionStorage.getItem(CHRISTMAS_PROMO_KEY));
+  } catch {
+    return true;
+  }
+}
+
+// Whether the pop-up is on screen, for things that mustn't show with it (the
+// cookie banner waits for it to close). ChristmasPromo sets it.
+let promoOpen = false;
+const promoListeners = new Set<() => void>();
+
+export function isPromoOpen(): boolean {
+  return promoOpen;
+}
+
+export function setPromoOpen(open: boolean): void {
+  if (promoOpen === open) return;
+  promoOpen = open;
+  promoListeners.forEach((fn) => fn());
+}
+
+/** Call `fn` when the pop-up opens or closes. Returns an unsubscribe function. */
+export function subscribePromoOpen(fn: () => void): () => void {
+  promoListeners.add(fn);
+  return () => {
+    promoListeners.delete(fn);
+  };
+}
+
 /** Delay between the Home intro finishing (or being skipped) and the pop-up opening. */
 export const PROMO_DELAY_MS = 600;
 

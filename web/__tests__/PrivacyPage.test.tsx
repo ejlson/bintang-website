@@ -38,10 +38,10 @@ describe("Privacy page", () => {
     expect(main).toHaveTextContent(`${site.street}, ${site.locality} ${site.postcode}`);
   });
 
-  it("covers the facts: Cloudflare, Adobe Fonts, OpenTable, no cookies, the ICO", () => {
+  it("covers the facts: Cloudflare, Adobe Fonts, OpenTable, the ICO", () => {
     const { container } = render(<Privacy />);
     const main = screen.getByRole("main");
-    for (const t of ["Cloudflare", "use.typekit.net", "OpenTable", "sets no cookies", "Information Commissioner’s Office"]) {
+    for (const t of ["Cloudflare", "use.typekit.net", "OpenTable", "Information Commissioner’s Office"]) {
       expect(main).toHaveTextContent(t);
     }
     const booking = within(container.querySelector<HTMLElement>("#bookings-and-links")!).getByRole("link", { name: /Book a table/ });
@@ -53,9 +53,57 @@ describe("Privacy page", () => {
     render(<Privacy />);
     const main = screen.getByRole("main");
     expect(main).toHaveTextContent("Sesame Jack Ltd");
-    expect(main).toHaveTextContent("Last updated 24 November 2026");
-    expect(main).toHaveTextContent("We don’t use analytics");
+    expect(main).toHaveTextContent("Last updated 7 December 2026");
     expect(main.textContent).not.toMatch(/\[[A-Z :]+\]|CONFIRM/);
+  });
+
+  it("no longer says the site sets no cookies or runs no analytics", () => {
+    render(<Privacy />);
+    const text = screen.getByRole("main").textContent ?? "";
+    // The old flat claims; "Unless you agree to analytics, this site sets no cookies" is true and stays.
+    expect(text).not.toContain("This site sets no cookies");
+    expect(text).not.toMatch(/sets no cookies\. Below/);
+    expect(text).toMatch(/Unless you agree to analytics \(below\), this site sets no cookies/);
+    expect(text).not.toMatch(/no tracking/i);
+    expect(text).not.toMatch(/don’t use analytics/i);
+    expect(metadata.description).not.toMatch(/no cookies|no tracking/i);
+    // Other ways of making the same flat claim.
+    expect(text).not.toMatch(/\bno analytics(?! cookie is set until)/i); // the qualified "no analytics cookie is set until you choose Accept" is fine
+    expect(text).not.toMatch(/(don[’']t|do not|never) (use|set) (any )?(cookies|analytics)/i);
+    expect(metadata.description).not.toMatch(/no analytics/i);
+    expect(metadata.description).toMatch(/Google Analytics only if you accept/);
+  });
+
+  it("describes Google Analytics: only after Accept, its cookies, consent, and a way to withdraw", () => {
+    const { container } = render(<Privacy />);
+    const section = container.querySelector<HTMLElement>("#cookies-and-analytics")!;
+    expect(section).not.toBeNull();
+    for (const t of ["Google Analytics", "“Accept”", "_ga", "_ga_<container-id>", "2 years", "lawful basis", "consent", "Google Signals"]) {
+      expect(section).toHaveTextContent(t);
+    }
+    // ConsentControl: the withdrawal control lives in this section.
+    expect(within(section).getByRole("button", { name: "Turn off" })).toBeInTheDocument();
+    expect(within(section).getByRole("button", { name: "Turn on" })).toBeInTheDocument();
+    // The choice itself is kept in local storage, and Google is named as a processor.
+    expect(container.querySelector("#in-your-browser")).toHaveTextContent("local storage");
+    expect(container.querySelector("#who-else-sees-it")).toHaveTextContent("Google Analytics");
+  });
+
+  it("says where Google processes the data, how long it keeps it, and that turning off removes the cookies", () => {
+    const { container } = render(<Privacy />);
+    const section = container.querySelector<HTMLElement>("#cookies-and-analytics")!;
+    for (const t of [
+      "Google LLC",
+      "United States",
+      "data bridge",
+      "standard contractual clauses",
+      "14 months",
+      "“Turn on”",
+      "removes this site’s analytics cookies",
+    ]) {
+      expect(section).toHaveTextContent(t);
+    }
+    expect(section).not.toHaveTextContent("browser settings");
   });
 
   it("sets its canonical and Open Graph card with pageMeta", () => {

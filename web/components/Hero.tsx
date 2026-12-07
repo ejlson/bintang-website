@@ -131,6 +131,7 @@ export function Hero() {
       <button
         type="button"
         className={`${styles.pause} ${introClasses.hud}`}
+        data-hero-pause
         aria-pressed={paused}
         aria-label="Pause background video"
         onClick={() => setUserPaused(!paused)}
