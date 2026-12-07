@@ -16,12 +16,12 @@ export const GA_COOKIES = ["_ga", `_ga_${GA_ID.replace(/^G-/, "")}`];
 
 /**
  * Expire this site's GA cookies (on withdrawal). GA sets them on the widest
- * domain it can, so each is expired with no domain, then on `.<hostname>` and
- * `.<hostname without www.>`.
+ * domain it can, so each is expired with no domain, then on the hostname and
+ * every parent domain (the browser ignores the ones it could never have set).
  */
 export function clearAnalyticsCookies(): void {
-  const host = window.location.hostname;
-  const domains = Array.from(new Set([host, host.replace(/^www\./, "")]));
+  const parts = window.location.hostname.split(".");
+  const domains = parts.slice(0, -1).map((_, i) => parts.slice(i).join("."));
   for (const name of GA_COOKIES) {
     document.cookie = `${name}=; Max-Age=0; path=/`;
     for (const d of domains) document.cookie = `${name}=; Max-Age=0; path=/; domain=.${d}`;

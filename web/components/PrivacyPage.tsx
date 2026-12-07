@@ -100,8 +100,8 @@ export const privacySections: Section[] = [
         <p>
           Google Analytics is run by Google LLC, which may process this data in the United States. For visitors in the
           UK, that transfer is covered by the UK’s data bridge with the US and Google’s standard contractual clauses.
-          Google keeps the analytics data for no longer than 14 months, the most Google Analytics allows, and then
-          deletes it.
+          Google Analytics keeps the detailed, visitor-level data for no longer than 14 months and then deletes it;
+          after that only totals with no individual visitor in them remain in our reports.
         </p>
         <p>
           Our lawful basis for this is your consent. You can withdraw it at any time, as easily as you gave it, with

@@ -157,16 +157,14 @@ describe("GoogleTag", () => {
       expect(GA_COOKIES).toEqual(["_ga", "_ga_L85S7GQELC"]);
     });
 
-    it("expires _ga and _ga_L85S7GQELC with no domain and on the hostname's domains when analytics is turned off", () => {
+    it("expires _ga and _ga_L85S7GQELC with no domain when analytics is turned off", () => {
       window.gtag = vi.fn();
       render(<GoogleTag />);
       grant();
       expect(writes).toHaveLength(0);
       act(() => setConsent(NO_CONSENT));
-      const host = window.location.hostname;
       for (const name of ["_ga", "_ga_L85S7GQELC"]) {
         expect(writes).toContain(`${name}=; Max-Age=0; path=/`);
-        expect(writes).toContain(`${name}=; Max-Age=0; path=/; domain=.${host}`);
       }
       expect(writes.every((w) => /=; Max-Age=0; path=\//.test(w))).toBe(true);
     });
@@ -180,6 +178,18 @@ describe("GoogleTag", () => {
       expect(writes).toContain("_ga=; Max-Age=0; path=/; domain=.www.bintang.example");
       expect(writes).toContain("_ga=; Max-Age=0; path=/; domain=.bintang.example");
       expect(writes).toContain("_ga_L85S7GQELC=; Max-Age=0; path=/; domain=.bintang.example");
+    });
+
+    it("expires them on every parent domain of a deeper host, as a workers.dev preview has", () => {
+      vi.spyOn(window, "location", "get").mockReturnValue({ ...window.location, hostname: "bintang.rough-pine.workers.dev" });
+      window.gtag = vi.fn();
+      render(<GoogleTag />);
+      grant();
+      act(() => setConsent(NO_CONSENT));
+      for (const d of ["bintang.rough-pine.workers.dev", "rough-pine.workers.dev", "workers.dev"]) {
+        expect(writes).toContain(`_ga=; Max-Age=0; path=/; domain=.${d}`);
+      }
+      expect(writes).not.toContain("_ga=; Max-Age=0; path=/; domain=.dev");
     });
 
     it("a consenting visitor's cookies survive a page load, hydration included", async () => {
