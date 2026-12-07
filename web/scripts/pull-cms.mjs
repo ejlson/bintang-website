@@ -10,6 +10,10 @@
  * the menu page uses. Every one must be there and well formed, or nothing is
  * written.
  *
+ * Also pulls every photo and film on the site's pages (the bintangMedia
+ * document) into public/cms-media/ and lib/media.snapshot.json, cropping the
+ * photos and re-encoding the films: see pull-media.mjs.
+ *
  * The snapshots and photos are committed, so the site, its tests and `next
  * dev` work offline and visitors never touch Sanity. `npm run build` pulls
  * first so a deploy carries the latest posts and menus; it fails loudly if
@@ -25,6 +29,8 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import cms from "../lib/cms.json" with { type: "json" };
+import { cleanupMedia, prepareMedia } from "./pull-media.mjs";
+import { query } from "./sanity-query.mjs";
 
 if (process.env.SKIP_CMS_PULL === "1") {
   console.log("pull-cms: SKIP_CMS_PULL=1, using the committed snapshot.");
@@ -42,16 +48,6 @@ const MAX_BYTES = 15 * 1024 * 1024;
 const TYPES = { "image/webp": "webp", "image/jpeg": "jpg" };
 /** Saved width; next/image resizes from here. */
 const WIDTH = 1600;
-
-async function query(groq, params = {}) {
-  const url = new URL(`https://${cms.project}.api.sanity.io/v${cms.apiVersion}/data/query/${cms.dataset}`);
-  url.searchParams.set("query", groq);
-  for (const [k, v] of Object.entries(params)) url.searchParams.set(`$${k}`, JSON.stringify(v));
-  url.searchParams.set("perspective", "published");
-  const res = await fetch(url, { signal: AbortSignal.timeout(30_000) });
-  if (!res.ok) throw new Error(`Sanity query failed (${res.status}): ${await res.text()}`);
-  return (await res.json()).result;
-}
 
 /** "image-374db48…-1600x1067-jpg" -> "374db48…". Anything else is refused. */
 function hashOf(asset) {
@@ -216,9 +212,14 @@ async function pull() {
     });
   }
 
+  // The site's photos and films, prepared beside the last good set.
+  const media = await prepareMedia(query);
+
   // Write the new snapshots beside the old ones first, so the swap below is quick renames.
   await fs.writeFile(`${SNAPSHOT}.partial`, `${JSON.stringify({ posts: shaped }, null, 2)}\n`);
   await fs.writeFile(`${MENU_SNAPSHOT}.partial`, `${JSON.stringify({ menus }, null, 2)}\n`);
+  // The media first: its swap can put the last good set back, so a failure there changes nothing.
+  await media.swap();
   await fs.rm(IMAGE_DIR, { recursive: true, force: true });
   await fs.rename(WORK_DIR, IMAGE_DIR);
   await fs.rename(`${SNAPSHOT}.partial`, SNAPSHOT);
@@ -226,6 +227,7 @@ async function pull() {
   console.log(`pull-cms: ${shaped.length} posts, ${images.size} photos -> ${cms.imageDir}`);
   const sections = menus.reduce((n, m) => n + m.sections.length, 0);
   console.log(`pull-cms: ${menus.length} menus, ${sections} sections -> ${cms.menus.snapshot}`);
+  console.log(`pull-cms: ${media.summary}`);
 }
 
 try {
@@ -235,4 +237,5 @@ try {
   await fs.rm(WORK_DIR, { recursive: true, force: true });
   await fs.rm(`${SNAPSHOT}.partial`, { force: true });
   await fs.rm(`${MENU_SNAPSHOT}.partial`, { force: true });
+  await cleanupMedia();
 }

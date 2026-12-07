@@ -44,3 +44,7 @@ next-env.d.ts
 /.open-next
 /.wrangler
 .dev.vars
+
+# a CMS pull that was interrupted (scripts/pull-cms.mjs, pull-media.mjs)
+*.partial
+/public/cms-media.old

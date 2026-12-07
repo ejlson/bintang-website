@@ -1,48 +1,44 @@
+import { GALLERY_MEDIA, type GallerySpot } from "./media";
+
 /**
- * Gallery photos. The gallery set (public/media/gallery) is 1600×900 or
- * 900×1600 stills from the hero film (bintang-hero.mp4) and the about film
- * (aboutbig.mov); each has a short clip of its shot beside it (`video`,
- * 960×540 or 540×960, played forwards then backwards so it loops without a
- * jump, muted, no sound track), and the still is its poster. Five more photos
- * come from the journal set (public/media/journal, 960×1200), stills only.
+ * Gallery photos, from the CMS (lib/media.ts): each tile's photo (cropped to
+ * 1600×900, 900×1600 or 960×1200 by its shape in lib/media.spots.json), its
+ * name (the alt text, hover label and viewer caption) and, on most, a short
+ * clip (`video`, 960×540, 540×960 or 768×960, played forwards then backwards
+ * so it loops without a jump, muted, no sound track) with the photo as its
+ * poster. The grid places tiles by id, so the set of tiles is fixed here.
  */
 export type Photo = { id: string; src: string; alt: string; width: number; height: number; video?: string };
 
-const film = (id: string) => ({ src: `/media/gallery/${id}.jpg`, video: `/media/gallery/${id}.mp4` });
-const land = (id: string, alt: string): Photo => ({ id, ...film(id), alt, width: 1600, height: 900 });
-const port = (id: string, alt: string): Photo => ({ id, ...film(id), alt, width: 900, height: 1600 });
-const journal = (file: string, alt: string): Photo => ({
-  id: `journal-${file}`,
-  src: `/media/journal/${file}.jpg`,
-  alt,
-  width: 960,
-  height: 1200,
+/** Every tile, in reading order of the grid. The viewer steps through them in this order. */
+const ORDER = [
+  "garden",
+  "journal-archive-family",
+  "shopfront",
+  "friends",
+  "trays",
+  "journal-karaoke",
+  "summer",
+  "then-and-now",
+  "spaghetti",
+  "journal-private-hire",
+  "dining-room",
+  "buffet",
+  "bar",
+  "family-album",
+  "shopfront-1987",
+  "karaoke-room",
+  "singing",
+  "journal-brunch",
+  "journal-garden",
+] as const satisfies readonly GallerySpot[];
+
+export type PhotoId = (typeof ORDER)[number];
+
+export const PHOTOS: readonly (Photo & { id: PhotoId })[] = ORDER.map((id) => {
+  const { src, width, height, name, video } = GALLERY_MEDIA[id];
+  return { id, src, alt: name, width, height, ...(video ? { video } : {}) };
 });
-
-/** Every photo, in reading order of the grid. The viewer steps through them in this order. */
-export const PHOTOS = [
-  land("garden", "The garden at golden hour"),
-  journal("archive-family", "Two of the family, from an old photo"),
-  port("shopfront", "The shopfront on Kentish Town Road today"),
-  land("friends", "Friends at a garden table"),
-  land("trays", "Trays from the kitchen, topped with lemon"),
-  journal("karaoke", "Singing in the karaoke room"),
-  land("summer", "A full garden on a summer evening"),
-  port("then-and-now", "Then and now: the old dining room at today’s shopfront"),
-  land("spaghetti", "Filipino spaghetti, topped with cheese"),
-  journal("private-hire", "A private party downstairs"),
-  port("dining-room", "The dining room, years ago"),
-  land("buffet", "A buffet for a private party"),
-  land("bar", "Behind the bar"),
-  port("family-album", "The family, from the album, in the garden today"),
-  port("shopfront-1987", "The original shopfront"),
-  land("karaoke-room", "The karaoke room, full"),
-  land("singing", "A young guest in the karaoke room"),
-  journal("brunch", "Weekend brunch at the buffet"),
-  journal("garden", "Under the bunting in the garden"),
-] as const satisfies readonly Photo[];
-
-export type PhotoId = (typeof PHOTOS)[number]["id"];
 
 /**
  * Where each photo sits in the bento grid. Wide screens: six square columns,

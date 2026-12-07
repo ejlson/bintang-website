@@ -233,6 +233,58 @@ Facts come from the karaoke sheet in `lib/menu.ts` and the current bintangrestau
 
 **Open (restaurant to confirm):** "no fee" with 3 days' notice (the old wording only asks for 3 days' notice) · does private hire have its own deposit or cancellation terms? · group price: Karaoke "01 · Group dining" says £38 per person, the old large-group page £47 per head (not yet linked to `#large-groups` until settled) · is the Christmas Group set menu (£47) the large-group menu (not linked yet) · "Pribadong Okasyon" needs the native-speaker check.
 
+## Site photos and films in the CMS (7 Dec 2026; Studio side in the Studio's `feat/bintang-media`, deployed and imported; website side built)
+
+Goal: whoever edits the shared Studio (`studio-maginhawa-group`) can change the Home films, the gallery photos and clips, and the other pages' photos and films without touching code. A publish rebuilds Bintang only. Works like the Journal and menus here, and like Belly's `bellyPhotos` (`studio-maginhawa-group/SPEC-belly-photos.md`): the site pulls at build time, the snapshot and files are committed, and visitors never touch Sanity.
+
+### Decisions (interview, 7 Dec 2026)
+| Question | Answer |
+|---|---|
+| Shape | One fixed document, **Bintang – site photos & films** (id `bintangMedia`), Bintang only. It can't be created, duplicated, deleted or unpublished (`FIXED_TYPES`), like `bellyPhotos`. |
+| Gallery | **Fixed spots.** The 19 tiles in `BENTO` stay where they are; each tile is a field (`GALLERY_TILES` in the Studio's `schemaTypes/bintangMedia.ts` maps its field to our id). Each has a photo, a name (the hover label, viewer caption and alt text, as `alt` is today) and an optional clip on any tile. The grid layout stays in code. |
+| Cropping | Every photo has a hotspot. The pull asks Sanity for the exact shape each spot needs (16:9, 9:16, 4:5, …) centred on the hotspot, so any upload fits. |
+| Films | **The build prepares them.** Editors upload any MP4/MOV (≤ 200 MB) with an optional `start` and `length` in seconds; the pull trims and re-encodes it with ffmpeg to the spot's recipe (below) and takes the poster from its first frame unless one is uploaded. A gallery clip's `length` (0.5–5 s, empty = 2) is how long it plays forwards before playing backwards. |
+| In scope | Home films (wide, phone, the About thumbnail), the gallery, the About film and photos, the Karaoke films, the Private hire photos. Link previews have no field of their own: each page's `image` and `HOME_IMAGE` come from the spot they use today (the Home film's poster, the garden and trays tiles, About's history photos, the Karaoke poster, the Private hire room). |
+| Stays in code | Logos, all copy, colours, layout, motion, the Christmas promo art and PDF (`lib/promo.ts`, `lib/menu.ts`), the Journal archive's images. |
+| Alt text | Required on every photo, 30 words at most (as Belly); gallery names 10 words at most. Films and their posters are decorative; link-preview alt text stays in code. |
+
+### Spots
+| Tab | Field | Kind | Recipe / shape | Used in |
+|---|---|---|---|---|
+| Home | `heroFilm` | film | 1920×1080, ≤ 30 s, no sound | `Hero.tsx` `HERO_LANDSCAPE`, poster in `Hero.module.css`, `lib/seo.ts` |
+| Home | `heroFilmPortrait` | film | 608×1080, same cut | `Hero.tsx` `HERO_PORTRAIT`, `ContactFilm.tsx` |
+| Home | `aboutThumb` | film | 240×240 | `Hero.tsx` About thumbnail |
+| Gallery | one field per `BENTO` id (19) | photo + name, optional clip | photo 1600×900 / 900×1600 / 960×1200 by tile; clip 960×540 or 540×960, 25 fps, `length` forwards then backwards, no sound | `lib/gallery.ts` |
+| About | `aboutFilm` | film | 720×1280 | `AboutFilm.tsx` |
+| About | `thenFirstShopfront`, `thenDiningRoom`, `nowKentishTownRoad`, `nowGarden`, `historyHalloweenShopfront`, `historyBambooDiningRoom` | photo | as now | `AboutPage.tsx`, `app/about`, `app/contact` |
+| Karaoke | `karaokeFilm`, `karaokeFilmPortrait` | film | 1920×1080 / 608×1080 | `KaraokeHero.tsx`, posters in `KaraokePage.module.css` |
+| Private hire | `privateHireRoom`, `privateHireBuffet` | photo | as now | `PrivateHirePage.tsx` (today these reuse two gallery stills; split so changing one doesn't change the other) |
+
+Every field is required, so a build can't ship with a hole in a page.
+
+### How it works
+**1. Studio** (`studio-maginhawa-group`, its own branch and PR)
+- `schemaTypes/bintangMedia.ts`: the fields above in tabs, hotspots, alt rules, JPEG/PNG/WebP for photos, MP4/MOV for films, a size limit on each film upload (200 MB) and a warning on photos under 1200px. Spec: the Studio's `SPEC-bintang-media.md`.
+- Add to `schemaTypes/index.ts`, `FIXED_TYPES` in `sanity.config.ts`, and `structure.ts`.
+- `webhook-relay`: `sitesFor` sends `bintangMedia` to `["bintang"]`, with a test. By hand: add `bintangMedia` to the Sanity webhook filter.
+- `migration/import-bintang-media.mjs`: uploads today's site files with their posters and alt text (each clip's `length` is half of today's clip, so the build remakes the same loop), and refuses to overwrite an existing document. Built; dry run passes (51 files).
+
+**2. Bintang site** (this repository; built 7 Dec 2026)
+- `lib/media.spots.json`: every spot, the size it is saved at, which are also saved as JPEG for link previews (`og`), each gallery tile's Studio field and shape, and the limits. The pull and `lib/media.ts` both read it.
+- `lib/cms.json`: a `media` block (document id `bintangMedia`, snapshot `lib/media.snapshot.json`, output dir `public/cms-media`, served at `/cms-media`).
+- `scripts/pull-media.mjs` (run by `pull-cms.mjs` on every build, or alone with `npm run pull-media`): queries the document, checks every spot before fetching anything, then:
+  - **photos:** cropped by Sanity's image service (`rect`, the largest box of the spot's shape inside the editor's crop, centred on the hotspot; never upscaled), saved as WebP, plus JPEG for `og` spots
+  - **films:** downloaded (≤ 200 MB, Sanity's file host only, no redirects), then ffmpeg (`ffmpeg-static`, a dev dependency approved in `allowScripts` so its binary installs on Cloudflare): trim to `start`/`length` (≤ 30 s), cover-crop to the spot's size, ≤ 30 fps, H.264 CRF 23, no sound, faststart. Gallery clips: 25 fps, `length` (default 2 s) forwards then reversed. Posters: the editor's upload, cropped, or the encoded film's first frame
+  - every output is named `<asset hash>-<hash of recipe + inputs>` (`RECIPE` in the script bumps them all), and a file already in `public/cms-media` is reused, so an unchanged spot is neither downloaded nor encoded (a full pull took 34 s here, a cached one 1 s). Each encoded film must be under 20 MB (Cloudflare's per-file limit is 25 MiB)
+  - all-or-nothing, like the Journal: everything is prepared beside the last good set and swapped in with the Journal and menus only once all of it is ready
+- A clip whose film was removed in the Studio comes back as `clip: {}` or times alone: treated as no clip.
+- `lib/media.ts` types the snapshot (`FILMS`, `PHOTOS_BY_SPOT`, `GALLERY_MEDIA`, `ogJpg`). `gallery.ts` builds `PHOTOS` from it in a fixed grid order; `Hero`, `KaraokeHero`, `ContactFilm`, `AboutFilm`, `AboutPage`, `PrivateHirePage`, `seo.ts` (`ogImage`, `HOME_IMAGE`), the layout's JSON-LD and each page's link preview read it. The Home and Karaoke CSS posters are inline custom properties (`--poster`, `--poster-portrait`; `HERO_POSTERS`, `KARAOKE_POSTERS`).
+- The old files in `public/media` are gone, except `karaoke/karaoke-poster.webp` (an archived Journal post uses it) and the promo, brand and Journal-archive images. The first CMS pull was checked against them: same sizes, the clips the same frame counts.
+- Tests: snapshot integrity against the spots file and `public/`, the pull's checks and crop, and the components and link previews reading from `lib/media.ts`.
+
+### Open
+- Home films are capped at 30 s (the Studio's `FILM_MAX_SECONDS`); at 1080p that's about 9 MB, as today. Revisit if the output-size check (20 MB) starts failing builds.
+
 ## Placeholder pages
 
 None. The "Coming soon / Malapit na" pages for Groups and Private hire (and the `Placeholder` component) were removed on 24 Nov 2026 so no visitor lands on an empty page. Group and private-hire enquiries go to `/contact` (its Write row: "Groups, private hire and karaoke nights.") and `/contact/karaoke`, and from 1 Dec 2026 to `/contact/private-hire` (above), which has real content. Don't add a page until it has real content.

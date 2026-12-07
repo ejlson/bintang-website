@@ -10,17 +10,23 @@ import { menus } from "./menu";
 import snapshot from "./menu.snapshot.json";
 import type { MenuSnapshot, SnapshotItem } from "./menu";
 import type { JournalPost } from "./journal";
+import { FILMS, ogJpg, type MediaImage } from "./media";
 
 export const SITE_URL = "https://www.bintangrestaurant.co.uk";
 
 export type OgImage = { url: string; width: number; height: number; alt: string };
 
-export const HOME_IMAGE: OgImage = {
-  url: "/media/hero-poster.jpg",
-  width: 1920,
-  height: 1080,
-  alt: "The Bintang garden at golden hour",
+/** A CMS photo's link-preview JPEG (lib/media.ts). Its alt text is the photo's
+ *  own description (or gallery name) from the CMS, so it can't go stale when an
+ *  editor swaps the photo; film posters have none in the CMS, so pass one. */
+export const ogImage = (image: MediaImage & { alt?: string; name?: string }, alt?: string): OgImage => {
+  const text = alt ?? image.alt ?? image.name;
+  if (!text) throw new Error(`No alt text for the link preview ${image.src}`);
+  return { url: ogJpg(image), width: image.width, height: image.height, alt: text };
 };
+
+/** The Home film's poster: the preview for Home and every page without its own. */
+export const HOME_IMAGE: OgImage = ogImage(FILMS.heroFilm.poster, "The Bintang garden at golden hour");
 
 export const ogBase = { siteName: "Bintang", locale: "en_GB" } as const;
 

@@ -1,7 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import Karaoke from "@/app/contact/karaoke/page";
-import { KARAOKE_LANDSCAPE, KARAOKE_PORTRAIT } from "@/components/KaraokeHero";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { KARAOKE_LANDSCAPE, KARAOKE_PORTRAIT, KARAOKE_POSTERS } from "@/components/KaraokeHero";
+import { FILMS } from "@/lib/media";
 import { motion } from "../vitest.setup";
 
 // next/font only works inside the Next compiler; the subtitles' effects core is optional.
@@ -208,5 +211,36 @@ describe("Karaoke page", () => {
       Array.from(el.attributes).map((a) => a.value),
     );
     expect(attrs.filter((v) => /open\s*mic/i.test(v))).toEqual([]);
+  });
+});
+
+describe("Karaoke hero media (from the CMS)", () => {
+  const cssUrl = (v: string) => /^url\(\s*["']?([^"')]+)["']?\s*\)$/.exec(v.trim())?.[1];
+  const hero = () => screen.getByRole("region", { name: "Karaoke at Bintang" });
+
+  it("plays the CMS films and sets their posters as inline custom properties", () => {
+    expect([KARAOKE_LANDSCAPE, KARAOKE_PORTRAIT]).toEqual([FILMS.karaokeFilm.src, FILMS.karaokeFilmPortrait.src]);
+    expect(KARAOKE_POSTERS).toEqual({
+      "--poster": `url("${FILMS.karaokeFilm.poster.src}")`,
+      "--poster-portrait": `url("${FILMS.karaokeFilmPortrait.poster.src}")`,
+    });
+    render(<Karaoke />);
+    const urls = ["--poster", "--poster-portrait"].map((p) => cssUrl(hero().style.getPropertyValue(p)));
+    expect(urls).toEqual([FILMS.karaokeFilm.poster.src, FILMS.karaokeFilmPortrait.poster.src]);
+    for (const u of [KARAOKE_LANDSCAPE, KARAOKE_PORTRAIT, ...urls]) {
+      expect(existsSync(join(process.cwd(), "public", u!)), u!).toBe(true);
+    }
+  });
+
+  it("swaps to the portrait poster with the same query the video's portrait source uses", () => {
+    render(<Karaoke />);
+    const query = video().querySelector(`source[src="${KARAOKE_PORTRAIT}"]`)?.getAttribute("media");
+    expect(query).toBe("(max-aspect-ratio: 1/1)");
+    const css = readFileSync(join(process.cwd(), "components", "KaraokePage.module.css"), "utf8");
+    expect(css.match(/\n\.hero \{[^}]*\}/)?.[0]).toMatch(/background:[^;]*var\(--poster\)/);
+    const block = css.slice(css.indexOf(`@media ${query}`));
+    expect(block).not.toBe(css);
+    expect(block.slice(0, block.indexOf("}"))).toMatch(/background-image:\s*var\(--poster-portrait\)/);
+    expect(css).not.toMatch(/url\(\s*["']?\/media\//);
   });
 });

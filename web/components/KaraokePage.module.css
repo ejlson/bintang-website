@@ -124,13 +124,14 @@
   height: 100%;
   height: max(100%, 100lvh);
   overflow: hidden;
-  background: #0e0b0a url("/media/karaoke/karaoke-poster.webp") center / cover no-repeat;
+  /* The posters come from the CMS, set on the element (KARAOKE_POSTERS in KaraokeHero.tsx). */
+  background: #0e0b0a var(--poster) center / cover no-repeat;
   color: var(--paper);
 }
 
 @media (max-aspect-ratio: 1/1) {
   .hero {
-    background-image: url("/media/karaoke/karaoke-poster-portrait.webp");
+    background-image: var(--poster-portrait);
   }
 }
 
