@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bintang — Christmas promo D (Aquavit)</title>
+<link rel="stylesheet" href="https://use.typekit.net/pev2vne.css">
+<style>
+  :root { --paper:#EDE9E9; --ink:#2D2D2D; --red:#D92E36; --red-deep:#B8242C; --pine:#2F6B4F; --yellow:#F6DE43; }
+  body { margin:0; background:#0e0b0a; }
+  a { color:var(--paper); }
+  .aq { font-family:'aquavit',sans-serif; }
+  .hero { position:relative; width:1440px; height:900px; overflow:hidden; font-family:Helvetica,Arial,sans-serif; color:var(--paper);
+    background:#2D2D2D url(media/hero-poster.jpg) center/cover no-repeat; }
+  .wash { position:absolute; inset:0; background:linear-gradient(180deg,rgba(14,11,10,.3),rgba(14,11,10,0) 30%,rgba(14,11,10,0) 62%,rgba(14,11,10,.38)),rgba(120,62,20,.18); }
+  header { position:absolute; top:0; left:0; right:0; display:grid; grid-template-columns:1fr auto 1fr; align-items:start; padding:28px 32px; font-size:14px; line-height:1.2; }
+  header nav { display:flex; gap:28px; } header nav a { text-decoration:none; } header nav span { opacity:.92; }
+  .veil { position:absolute; inset:0; background:rgba(14,11,10,.58); backdrop-filter:blur(5px); }
+  .page { position:absolute; left:230px; top:150px; width:980px; height:610px; display:grid; grid-template-columns:430px 550px;
+    background:var(--paper); color:var(--ink); box-shadow:0 30px 80px rgba(0,0,0,.4); outline:6px solid var(--red-deep); outline-offset:-1px; }
+  .page a { color:var(--ink); }
+  .label { font-size:11px; letter-spacing:.12em; text-transform:uppercase; }
+  .mini { position:absolute; right:20px; bottom:20px; width:86px; height:86px; box-sizing:border-box; background:var(--paper); color:var(--ink);
+    padding:0 9px 8px; display:flex; flex-direction:column; justify-content:space-between; text-decoration:none; }
+  body:not(.closed) .mini { display:none; }
+  body.closed .veil, body.closed .page { display:none; }
+  #status { position:fixed; top:8px; right:8px; background:#000; color:#fff; font:12px Helvetica; padding:4px 8px; z-index:9; }
+</style>
+</head>
+<body>
+<div id="status">…</div>
+<div class="hero">
+  <div class="wash"></div>
+  <header>
+    <nav><a href="#">About<br><span>Tungkol</span></a><a href="#">Menu<br><span>Mga Ulam</span></a><a href="#">Gallery<br><span>Larawan</span></a><a href="#">Journal<br><span>Balita</span></a></nav>
+    <a href="#" aria-label="Bintang home"><img src="media/brand/lion-head-paper.svg" alt="" style="height:52px;display:block"></a>
+    <nav style="justify-content:flex-end;text-align:right"><a href="#">Karaoke<br><span>Kantahan</span></a><a href="#">Contact us<br><span>Makipag-ugnayan</span></a></nav>
+  </header>
+
+  <div class="veil"></div>
+  <div class="page" role="dialog" aria-modal="true" aria-labelledby="promo-title">
+    <figure style="margin:0;display:flex;flex-direction:column;position:relative">
+      <img src="media/gallery/buffet.jpg" alt="Guests serving themselves pancit at the Bintang buffet" style="width:100%;flex:1;min-height:0;object-fit:cover;object-position:62% center;display:block">
+      <svg viewBox="0 0 120 120" role="img" aria-label="Pasko 2026 seal" style="position:absolute;left:18px;top:18px;width:96px;height:96px;transform:rotate(-8deg)">
+        <defs><path id="seal" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"/></defs>
+        <circle cx="60" cy="60" r="56" fill="#B8242C"/><circle cx="60" cy="60" r="51" fill="none" stroke="#EDE9E9" stroke-width="1"/>
+        <text font-family="aquavit, Helvetica, sans-serif" font-size="11" letter-spacing="2.2" fill="#EDE9E9"><textPath href="#seal">MALIGAYANG PASKO · 2026 ·</textPath></text>
+        <polygon points="60,34 66.4,51.2 84.7,52.1 70.4,63.4 75.3,81 60,71 44.7,81 49.6,63.4 35.3,52.1 53.6,51.2" fill="#F6DE43"/>
+      </svg>
+      <figcaption style="padding:10px 16px 12px;font-size:11px;line-height:1.4;color:#555;border-top:1px solid var(--ink)">The feast table at 93 Kentish Town Road.</figcaption>
+    </figure>
+
+    <div style="position:relative;padding:0 44px 30px;display:flex;flex-direction:column;border-left:1px solid var(--ink)">
+      <div class="label aq" style="margin:0 -44px;padding:0 32px 0 44px;height:46px;display:flex;justify-content:space-between;align-items:center;background:var(--red-deep);color:var(--paper);letter-spacing:.14em">
+        <span>Bintang · No. 39 · The Christmas issue</span>
+        <button type="button" class="aq" style="margin-right:-12px;min-height:44px;padding:0 12px;border:0;background:none;color:var(--paper);font-size:11px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;display:inline-flex;gap:8px;align-items:center">Close <svg width="10" height="10" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2.2"/></svg></button>
+      </div>
+
+      <svg viewBox="0 0 200 260" aria-hidden="true" style="position:absolute;right:26px;top:62px;width:62px;height:81px">
+        <circle cx="100" cy="100" r="66" fill="none" stroke="#B8242C" stroke-width="2"/>
+        <polygon points="100,10 122.3,69.3 185.6,72.2 136.1,111.7 152.9,172.8 100,138 47.1,172.8 63.9,111.7 14.4,72.2 77.7,69.3" fill="none" stroke="#B8242C" stroke-width="3" stroke-linejoin="round"/>
+        <polygon points="100,52 110,82 141,83 116,102 125,132 100,114 75,132 84,102 59,83 90,82" fill="#F6DE43" stroke="#B8242C" stroke-width="2"/>
+        <path d="M78 172 L70 236 M100 140 L100 252 M122 172 L130 236" stroke="#2F6B4F" stroke-width="2"/>
+        <path d="M65 228 L70 246 L75 228 Z M95 244 L100 258 L105 244 Z M125 228 L130 246 L135 228 Z" fill="#2F6B4F"/>
+      </svg>
+
+      <p class="label aq" style="margin:34px 0 0;font-size:12px;letter-spacing:.14em;color:var(--pine)">Maligayang Pasko · Merry Christmas</p>
+      <h2 id="promo-title" class="aq" style="margin:14px 0 0;font-size:50px;line-height:.92;font-weight:400;text-transform:uppercase;letter-spacing:-0.01em">Noche Buena,<br>the <span style="color:var(--red-deep);font-weight:700">Bintang</span> way</h2>
+      <p style="margin:18px 0 0;font-size:17px;line-height:1.45;max-width:430px">In the Philippines, Noche Buena is the big family feast on Christmas Eve. This year we’re laying the table for you: [ONE LINE ON THE MENU]</p>
+
+      <div aria-hidden="true" style="margin:auto 0 0;display:flex;align-items:center;gap:10px">
+        <span style="flex:1;border-top:1px solid var(--ink)"></span>
+        <svg width="12" height="12" viewBox="0 0 20 20"><polygon points="10,1 12.4,7.6 19.5,7.9 13.9,12.3 15.9,19.1 10,15.2 4.1,19.1 6.1,12.3 0.5,7.9 7.6,7.6" fill="#B8242C"/></svg>
+        <svg width="12" height="12" viewBox="0 0 20 20"><polygon points="10,1 12.4,7.6 19.5,7.9 13.9,12.3 15.9,19.1 10,15.2 4.1,19.1 6.1,12.3 0.5,7.9 7.6,7.6" fill="#2F6B4F"/></svg>
+        <svg width="12" height="12" viewBox="0 0 20 20"><polygon points="10,1 12.4,7.6 19.5,7.9 13.9,12.3 15.9,19.1 10,15.2 4.1,19.1 6.1,12.3 0.5,7.9 7.6,7.6" fill="#D9BE2A"/></svg>
+        <span style="flex:1;border-top:1px solid var(--ink)"></span>
+      </div>
+      <dl style="margin:4px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font-size:13px;line-height:1.4">
+        <div style="padding:12px 14px 0 0"><dt class="label aq" style="color:var(--pine)">When</dt><dd style="margin:4px 0 0">[DATES]</dd></div>
+        <div style="padding:12px 14px 0;border-left:1px solid rgba(45,45,45,.3)"><dt class="label aq" style="color:var(--pine)">Price</dt><dd style="margin:4px 0 0">[£00] per person</dd></div>
+        <div style="padding:12px 0 0 14px;border-left:1px solid rgba(45,45,45,.3)"><dt class="label aq" style="color:var(--pine)">Bookings</dt><dd style="margin:4px 0 0">020 7267 2197</dd></div>
+      </dl>
+      <div style="margin-top:20px;display:flex;gap:28px;align-items:center;font-size:15px">
+        <a href="#" class="aq" style="display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--red-deep);color:var(--paper);font-weight:700;text-transform:uppercase;letter-spacing:.04em;text-decoration:none">Book your Noche Buena →</a>
+        <a href="#" style="display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px">Read the menu</a>
+      </div>
+    </div>
+  </div>
+
+  <a class="mini" href="#" aria-label="Noche Buena, Christmas set menu — open">
+    <span class="aq" style="margin:0 -9px;padding:5px 9px;background:var(--red-deep);color:var(--paper);font-size:9px;letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center">Pasko <svg width="9" height="9" viewBox="0 0 20 20" aria-hidden="true"><polygon points="10,1 12.4,7.6 19.5,7.9 13.9,12.3 15.9,19.1 10,15.2 4.1,19.1 6.1,12.3 0.5,7.9 7.6,7.6" fill="#F6DE43"/></svg></span>
+    <span class="aq" style="font-size:18px;line-height:.9;text-transform:uppercase">Noche Buena</span>
+    <span style="font-size:10px;color:var(--pine)">Book →</span>
+  </a>
+
+  <button type="button" aria-label="Pause background video" style="position:absolute;left:20px;bottom:20px;width:44px;height:44px;border:0;background:none;color:var(--paper);opacity:.85;display:grid;place-items:center">
+    <svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><rect width="3" height="12" fill="currentColor"/><rect x="7" width="3" height="12" fill="currentColor"/></svg>
+  </button>
+</div>
+<script>
+  if (location.hash === '#closed') document.body.classList.add('closed');
+  document.fonts.ready.then(() => {
+    const ok = document.fonts.check('400 66px aquavit');
+    document.getElementById('status').textContent = ok ? 'Aquavit loaded' : 'Aquavit NOT loaded';
+  });
+</script>
+</body>
+</html>

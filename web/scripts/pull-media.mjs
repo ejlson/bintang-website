@@ -228,10 +228,12 @@ export async function ffmpegStatus() {
 
 /** How many video frames a file holds; 0 when it has no video stream. Any
  *  other failure (ffmpeg missing, a broken file) is thrown as it is, never
- *  read as "no frames". */
+ *  read as "no frames". The frames are decoded, not stream-copied: ffmpeg 7.0
+ *  (what Cloudflare's build has) prints no "frame=" progress for a copy, so a
+ *  copy always read as 0 there. */
 async function frames(file) {
   try {
-    const out = await ffmpeg(["-i", file, "-map", "0:v:0", "-c", "copy", "-f", "null", "-progress", "pipe:1", "-"]);
+    const out = await ffmpeg(["-i", file, "-map", "0:v:0", "-f", "null", "-progress", "pipe:1", "-"]);
     return Number([...out.matchAll(/^frame=(\d+)$/gm)].at(-1)?.[1] ?? 0);
   } catch (err) {
     if (/matches no streams|does not contain any stream/.test(String(err?.message))) return 0;

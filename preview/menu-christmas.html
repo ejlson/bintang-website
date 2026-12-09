@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bintang — Menu, Christmas tab (mock)</title>
+<link rel="stylesheet" href="https://use.typekit.net/pev2vne.css">
+<style>
+  :root { --pine:#1D3A26; --pine-2:#24452F; --cream:#EDE9E9; --gold:#D3A73E; --xred:#8E1B1F; }
+  html, body { margin:0; background:var(--pine); color:var(--cream); font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; }
+  a { color:inherit; }
+  .aq { font-family:'aquavit',sans-serif; }
+  .wrap { max-width:1600px; margin:0 auto; padding:0 clamp(12px,3vw,40px) 80px; }
+  header { display:grid; grid-template-columns:1fr auto 1fr; align-items:start; padding:28px clamp(12px,3vw,32px); font-size:14px; line-height:1.2; }
+  header nav { display:flex; gap:28px; } header nav a { text-decoration:none; } header nav span { opacity:.92; }
+  .title { margin:8px 0 0; text-align:center; font-weight:700; text-transform:uppercase; font-size:clamp(90px,19vw,300px); line-height:.8; letter-spacing:-0.02em; color:var(--cream); }
+  .tabs { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 24px; padding:16px 0; margin-top:18px; border-top:1px solid rgba(237,233,233,.25); border-bottom:1px solid rgba(237,233,233,.25); }
+  .tab { min-height:44px; display:inline-flex; align-items:center; gap:10px; font-size:22px; text-decoration:none; opacity:.7; }
+  .tab[aria-current] { opacity:1; color:var(--gold); }
+  .tab svg { flex:none; }
+
+  .intro { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px 32px; padding:36px 0 28px; }
+  .intro p { margin:0; max-width:640px; font-size:18px; line-height:1.45; }
+  .btn { display:inline-flex; align-items:center; min-height:48px; padding:0 24px; background:var(--gold); color:var(--pine); font-size:16px; text-transform:uppercase; letter-spacing:.04em; text-decoration:none; border-radius:14px; }
+
+  .sheets { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 560px), 1fr)); gap:28px; }
+  .sheet { background:var(--cream); color:#2D2D2D; border-radius:18px; overflow:hidden; scroll-margin-top:20px; }
+  .band { display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:18px 26px; background:var(--xred); color:var(--cream); border-bottom:3px solid var(--gold); }
+  .band h2 { margin:0; font-size:28px; font-weight:700; text-transform:uppercase; letter-spacing:.01em; }
+  .band .pp { font-size:24px; font-weight:700; white-space:nowrap; }
+  .band .pp small { font-family:Helvetica,Arial,sans-serif; font-weight:400; font-size:13px; opacity:.9; }
+  .platters { margin:0; padding:10px 26px; font-size:12px; letter-spacing:.14em; text-transform:uppercase; border-bottom:1px solid rgba(45,45,45,.2); color:#1D3A26; }
+  .cols { display:grid; grid-template-columns:1.25fr 1fr; gap:0 32px; padding:8px 26px 24px; }
+  h3 { margin:22px 0 10px; font-size:18px; font-weight:700; text-transform:uppercase; letter-spacing:.02em; color:var(--xred); border-bottom:1px solid currentColor; padding-bottom:4px; }
+  h3 small { display:block; font-family:Helvetica,Arial,sans-serif; font-weight:400; font-size:13px; text-transform:none; letter-spacing:0; color:#2D2D2D; margin-top:4px; }
+  ul { list-style:none; margin:0; padding:0; display:grid; gap:12px; }
+  li b { display:block; font-family:'aquavit',sans-serif; font-weight:700; font-size:17px; }
+  li span { display:block; font-size:14px; line-height:1.4; opacity:.85; margin-top:2px; }
+  .info { margin-top:22px; padding:16px 18px; border:1.5px solid var(--pine); border-radius:14px; background:#E2E8DD; color:var(--pine); font-size:14px; line-height:1.45; }
+  .info h4 { margin:0 0 8px; font-family:'aquavit',sans-serif; font-size:16px; text-transform:uppercase; }
+  .info p { margin:0 0 8px; }
+  .karaoke { display:flex; justify-content:space-between; align-items:center; gap:16px; margin:0 26px 24px; padding:14px 18px; border-radius:14px; background:var(--pine); color:var(--cream); text-decoration:none; }
+  .karaoke b { font-family:'aquavit',sans-serif; text-transform:uppercase; font-size:16px; }
+  .karaoke span { font-size:14px; }
+  .legal { margin:22px 0 0; font-size:13px; line-height:1.5; opacity:.85; text-align:center; }
+  @media (width < 768px) {
+    header nav { display:none; } header { display:flex; justify-content:space-between; }
+    .tabs { justify-content:flex-start; overflow-x:auto; flex-wrap:nowrap; }
+    .tab { font-size:18px; white-space:nowrap; }
+    .cols { grid-template-columns:1fr; }
+    .band { flex-direction:column; gap:4px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <nav><a href="#">About<br><span>Tungkol</span></a><a href="#" aria-current="page">Menu<br><span>Mga Ulam</span></a><a href="#">Gallery<br><span>Larawan</span></a><a href="#">Journal<br><span>Balita</span></a></nav>
+  <a href="#" aria-label="Bintang home"><img src="media/brand/lion-head-paper.svg" alt="" style="height:52px;display:block"></a>
+  <nav style="justify-content:flex-end;text-align:right"><a href="#">Karaoke<br><span>Kantahan</span></a><a href="#">Contact us<br><span>Makipag-ugnayan</span></a></nav>
+</header>
+<main class="wrap">
+  <h1 class="title aq">Menu</h1>
+  <nav class="tabs aq" aria-label="Menus">
+    <a class="tab" href="#" aria-current="page"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><polygon points="10,1 12.4,7.6 19.5,7.9 13.9,12.3 15.9,19.1 10,15.2 4.1,19.1 6.1,12.3 0.5,7.9 7.6,7.6" fill="currentColor"/></svg>Christmas</a>
+    <a class="tab" href="#">À la carte</a>
+    <a class="tab" href="#">Brunch</a>
+    <a class="tab" href="#">Desserts</a>
+    <a class="tab" href="#">Karaoke</a>
+  </nav>
+
+  <div class="intro">
+    <p>Two Christmas set menus for groups, every dish served as a sharing platter, family style. 12.5% service charge is added to the bill.</p>
+    <a class="btn aq" href="#">Book your feast</a>
+  </div>
+
+  <div class="sheets">
+    <article class="sheet" id="group" aria-labelledby="group-h">
+      <div class="band aq"><h2 id="group-h">Group set menu</h2><span class="pp">£47 <small>per person</small></span></div>
+      <p class="platters aq">All dishes are served as platters</p>
+      <div class="cols">
+        <div>
+          <h3 class="aq">Starters</h3>
+          <ul>
+            <li><b>Calamansi Hot Honey Wings</b><span>Crispy fried chicken wings tossed in calamansi hot honey sauce</span></li>
+            <li><b>Okoy Fritters</b><span>Shredded root vegetables, Bintang pinakurat</span></li>
+            <li><b>Lumpiang Shanghai</b><span>Beef &amp; lamb mince spring rolls, sweet and spicy sauce</span></li>
+            <li><b>Papaya Salad</b><span>Green beans, dried shrimp, peanuts, fish sauce</span></li>
+          </ul>
+          <h3 class="aq">Mains</h3>
+          <ul>
+            <li><b>Braised Beef Humba</b><span>Sweet, salty braised beef, cooked in pineapple juice and star anise, served with pak choi, fried plantains and pineapple</span></li>
+            <li><b>Stir-Fried Brussels Sprouts</b><span>Shredded Brussels sprouts in oyster sauce</span></li>
+            <li><b>Stir-Fry Prawn with Banana Ketchup</b><span>Peeled prawns, bamboo shoots in sweet, spicy banana ketchup</span></li>
+            <li><b>Oak Smoked Chicken Inasal</b><span>½ on the bone &amp; boneless thigh, lemongrass, ginger, soy</span></li>
+          </ul>
+          <h3 class="aq">Bintang special mains<small>£4 per person supplement</small></h3>
+          <ul>
+            <li><b>Tita Lita’s Palabok</b><span>Filipino rice noodles, shrimp-annatto sauce, mackerel, egg, fried garlic &amp; chicken chicharrón</span></li>
+            <li><b>Bintang’s Spaghetti</b><span>Sweet Filipino spaghetti with beef mince, sliced hot dog and a sweetened tomato sauce</span></li>
+            <li><b>Pancit Canton</b><span>Egg noodles, stir-fried mixed vegetables, fish balls</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="aq">Sides</h3>
+          <ul><li><b>Jasmine Rice</b></li></ul>
+          <h3 class="aq">Desserts</h3>
+          <ul>
+            <li><b>Ube Cream Profiterole</b><span>With cocojam sauce</span></li>
+            <li><b>House Sorbet</b><span>Choose from calamansi, mango and lychee</span></li>
+          </ul>
+          <div class="info">
+            <h4>Group dining info</h4>
+            <p>All dishes come in the set to share family style.</p>
+            <p>Each guest can enjoy an Ube Profiterole, or swap for a scoop of sorbet.</p>
+            <p>Add one of our Christmas special mains as an additional sharing dish for the table.</p>
+            <p style="margin:0">Please ask our team if you have any questions.</p>
+          </div>
+        </div>
+      </div>
+      <a class="karaoke" href="#"><b>Bintang Karaoke</b><span>Add karaoke on our lower ground floor for £5 a head →</span></a>
+    </article>
+
+    <article class="sheet" id="sharing" aria-labelledby="sharing-h">
+      <div class="band aq"><h2 id="sharing-h">Sharing set menu</h2><span class="pp">£42 <small>per person</small></span></div>
+      <p class="platters aq">Choose 3 starters and 3 mains · jasmine rice included</p>
+      <div class="cols">
+        <div>
+          <h3 class="aq">Starters</h3>
+          <ul>
+            <li><b>Calamansi Hot Honey Wings</b><span>Crispy fried chicken wings tossed in calamansi hot honey sauce</span></li>
+            <li><b>Okoy Fritters</b><span>Shredded root vegetables, Bintang pinakurat</span></li>
+            <li><b>Lumpiang Shanghai</b><span>Beef &amp; lamb mince spring rolls, sweet and spicy sauce</span></li>
+            <li><b>Papaya Salad</b><span>Papaya, Asian herbs, dried shrimp and fish sauce</span></li>
+          </ul>
+          <h3 class="aq">Mains</h3>
+          <ul>
+            <li><b>Beef Sisig</b><span>Sizzling beef brisket, chilli, soy, calamansi, topped with chicken chicharon</span></li>
+            <li><b>Ulek Curry</b><span>Mangosteen and Naga chilli based curry</span></li>
+            <li><b>Oxtail Curry</b><span>Garlic, vegetarian oyster sauce</span></li>
+            <li><b>Filipino Lamb Curry</b><span>Slow cooked lamb, coconut and lemongrass</span></li>
+            <li><b>Oak Smoked Chicken Inasal</b><span>Smoked chicken on the bone marinated in classic Filipino aromatics</span></li>
+          </ul>
+          <h3 class="aq">Bintang special main<small>£3 per person supplement</small></h3>
+          <ul>
+            <li><b>Pancit Guisado</b><span>Filipino rice noodle dish with a mix of stir-fried vegetables. Can be made gluten free and vegan.</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="aq">Sides</h3>
+          <ul><li><b>Jasmine Rice</b></li></ul>
+          <h3 class="aq">Dessert</h3>
+          <ul>
+            <li><b>Ube Flan</b><span>Our house-made ube chiffon cake with a smooth caramel flan</span></li>
+          </ul>
+          <div class="info">
+            <h4>Group dining info</h4>
+            <p>Choose 3 starters and 3 mains, all served in sharing portions. Jasmine rice included.</p>
+            <p>Each guest can enjoy our home-made Ube Flan. It contains dairy; please ask about sorbets.</p>
+            <p>Add Pancit Guisado as an additional sharing dish for the table, £3 per person.</p>
+            <p style="margin:0">Please ask our team if you have any questions.</p>
+          </div>
+        </div>
+      </div>
+      <a class="karaoke" href="#"><b>Bintang Karaoke</b><span>Add karaoke on our lower ground floor for £5 a head →</span></a>
+    </article>
+  </div>
+
+  <p class="legal">All meat is halal certified. Please tell a member of staff about any allergies or dietary requirements before ordering. Food may contain or come into contact with allergens. 12.5% service charge will be added to the bill.</p>
+</main>
+</body>
+</html>

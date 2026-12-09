@@ -62,6 +62,65 @@
         "cd web && exec npx wrangler dev --port 8787 --local"
       ],
       "port": 8787
+    },
+    {
+      "name": "studio-bintang-media",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "../studio-bintang-media",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "3333"
+      ],
+      "port": 3333
+    },
+    {
+      "name": "cookies-belly",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd ../wt/belly-cookies && exec npx next dev --port 3101"
+      ],
+      "port": 3101
+    },
+    {
+      "name": "cookies-bunso",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd ../wt/bunso-cookies && exec npx next dev --port 3102"
+      ],
+      "port": 3102
+    },
+    {
+      "name": "cookies-cafemama",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd ../wt/cafemama-cookies && exec npx next dev --port 3103"
+      ],
+      "port": 3103
+    },
+    {
+      "name": "cookies-bintang",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd ../wt/bintang-cookies/web && exec npx next dev --port 3104"
+      ],
+      "port": 3104
+    },
+    {
+      "name": "consent-maginhawa",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd ../wt/maginhawa-consent && NEXT_PUBLIC_GA_ID=G-L85S7GQELC exec npm run dev -- --port 3105"
+      ],
+      "port": 3105
     }
   ]
 }
