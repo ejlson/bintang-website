@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cookie banners: the Maginhawa design on every site (draft)</title>
+<!-- Mockup only. Google Fonts stand in where a site's Adobe kit won't load from localhost. -->
+<link rel="stylesheet" href="https://use.typekit.net/pev2vne.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Archivo:wght@400;500&family=Anton&family=EB+Garamond:wght@500&family=Figtree:wght@400;500&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: #e7e5e2; color: #222; }
+  header.top { padding: 40px 48px 8px; max-width: 1200px; margin: 0 auto; }
+  header.top h1 { margin: 0 0 6px; font-size: 26px; }
+  header.top p { margin: 0 0 6px; max-width: 780px; color: #555; }
+  section.site { max-width: 1200px; margin: 0 auto; padding: 28px 48px 40px; border-top: 1px solid #cfccc7; }
+  section.site h2 { margin: 0 0 4px; font-size: 20px; }
+  section.site .notes { margin: 0 0 18px; color: #555; max-width: 820px; }
+  .row { display: flex; gap: 28px; align-items: flex-start; flex-wrap: wrap; }
+  .frame { position: relative; overflow: hidden; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+  .desk { width: 820px; height: 480px; }
+  .phone { width: 300px; height: 600px; border-radius: 28px; border: 8px solid #111; }
+  .cap { font: 12px system-ui; color: #666; margin: 6px 2px 0; }
+  .page { position: absolute; inset: 0; background-size: cover; background-position: center; }
+  .word { position: absolute; left: 0; right: 0; top: 34%; text-align: center; z-index: 1; }
+
+  /* ── THE MAGINHAWA BANNER, one definition. Each site sets four variables:
+        --tint (its dark brand colour), --on (its light colour), --font, --pct (tint strength). ── */
+  .banner { position: absolute; left: 20px; bottom: 20px; z-index: 5; width: 420px; padding: 14px;
+    border-radius: 16px; color: var(--on); font-family: var(--font);
+    background: color-mix(in srgb, var(--tint) var(--pct, 72%), transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(150%); backdrop-filter: blur(20px) saturate(150%);
+    border: 1px solid color-mix(in srgb, var(--on) 20%, transparent);
+    box-shadow: 0 14px 40px rgba(0,0,0,.28); }
+  .phone .banner { left: 10px; right: 10px; bottom: 10px; width: auto; }
+  .close { display: grid; place-items: center; width: 26px; height: 26px; margin-bottom: 8px; padding: 0;
+    background: transparent; color: var(--on); border: 1px solid color-mix(in srgb, var(--on) 40%, transparent); border-radius: 999px; }
+  .close svg { width: 12px; height: 12px; }
+  .text { margin: 0 0 12px; font-size: 14px; line-height: 1.5; }
+  .text a { color: inherit; text-decoration: underline; text-underline-offset: .18em; }
+  .actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .btn { font: 500 14px/1 var(--font); white-space: nowrap; color: var(--tint); background: var(--on);
+    border: 1px solid transparent; border-radius: 999px; padding: .72em .6em; box-shadow: inset 0 2px 12px rgba(0,0,0,.14); }
+  .btn.outline { background: transparent; color: var(--on); border-color: color-mix(in srgb, var(--on) 60%, transparent); box-shadow: none; }
+  .prefs { margin: 0 0 12px; border-top: 1px solid color-mix(in srgb, var(--on) 20%, transparent); }
+  .pref { padding: 9px 0; border-bottom: 1px solid color-mix(in srgb, var(--on) 20%, transparent); font-size: 13px; }
+  .pref b { font-weight: 500; display: flex; gap: 8px; align-items: center; }
+  .pref span { display: block; opacity: .85; margin-left: 24px; }
+  .box { width: 14px; height: 14px; border: 1.5px solid var(--on); border-radius: 3px; display: inline-block; }
+  .box.on { background: var(--on); }
+  .box.off { opacity: .45; }
+
+  /* ── per site ── */
+  .bt { --tint: #b8242c; --on: #f6f4f3; --font: aquavit, "Helvetica Neue", Arial, sans-serif; --pct: 82%; }
+  .bt .page { background-color: #2d2d2d; background-image: url("cms-media/df23ede8ca9ee574-02022cb1b1f527bf.jpg"); }
+  .bt .word { color: #ede9e9; font: 900 64px/1 aquavit, "Arial Black", sans-serif; }
+
+  .be { --tint: #231f20; --on: #fdfbf6; --font: "Newsreader", Georgia, serif; }
+  .be .page { background: #fdfbf6; }
+  .be .hero { position: absolute; left: 60px; right: 60px; top: 60px; height: 260px; background: url("cms-media/4da2661f40873c60-ebe45e9b8d33a542.webp") center/cover; }
+  .be .mast { position: absolute; top: 20px; left: 0; right: 0; text-align: center; font: 500 13px "Newsreader", serif; letter-spacing: .22em; color: #231f20; }
+  .be .badge { position: absolute; right: 20px; bottom: 20px; width: 54px; height: 54px; border-radius: 50%; background: #231f20; color: #fdfbf6; display: grid; place-items: center; font: 20px "Newsreader", serif; }
+
+  .bu { --tint: #630d0d; --on: #e9e1d1; --font: Helvetica, Arial, sans-serif; }
+  .bu .page { background: #e9e1d1; }
+  .bu .mast { position: absolute; top: 20px; left: 24px; font: 900 38px/1 polymath, "Arial Black", sans-serif; color: #630d0d; }
+  .bu .blk { position: absolute; left: 24px; right: 24px; top: 80px; height: 250px; background: #6a4b37; border-radius: 6px; }
+
+  .cm { --tint: #221a12; --on: #f6efdd; --font: Archivo, Arial, sans-serif; }
+  .cm .page { background: #120d08; }
+  .cm .word { color: #f6efdd; font: 72px/1 Anton, sans-serif; }
+  .cm .clock { position: absolute; right: 16px; bottom: 120px; background: rgba(246,239,221,.12); color: #f4c33c; font: 600 11px Archivo; padding: 8px 12px; border-radius: 999px; }
+
+  .mg { --tint: #411613; --on: #f5e9e0; --font: Figtree, sans-serif; }
+  .mg .page { background: #f5e9e0; }
+  .mg .word { color: #411613; font: 500 44px/1 "EB Garamond", serif; }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>The Maginhawa banner on every site (draft)</h1>
+  <p>This is the Maginhawa group's banner, the same card on every site: frosted glass in the bottom-left corner, a × at the top, two lines of text with a privacy link, and three equal pills (Accept, Decline, Preferences). Preferences opens the Analytics and Marketing tick boxes, as shown in each phone view.</p>
+  <p>The wording is Maginhawa's too. Only the colours and the typeface change, to each site's own: the glass is tinted with the site's dark brand colour and the type is its light one.</p>
+</header>
+
+<!-- reusable banner markup is repeated per frame below -->
+
+<section class="site bt">
+  <h2>Bintang</h2>
+  <p class="notes">Bintang's deep red, paper-white text, Aquavit. On a first visit to Home, the banner waits until the Christmas pop-up closes.</p>
+  <div class="row">
+    <div><div class="frame desk"><div class="page"></div><div class="word">BINTANG</div>
+      <aside class="banner"><button class="close" aria-label="Close without accepting"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <p class="text">We and the services that deliver this site use cookies and similar technologies to measure how it performs. We do not use them for advertising. <a href="#">Privacy notice</a></p>
+        <div class="actions"><button class="btn">Accept</button><button class="btn">Decline</button><button class="btn outline">Preferences</button></div></aside></div><p class="cap">Desktop</p></div>
+    <div><div class="frame phone"><div class="page"></div><div class="word" style="font-size:40px">BINTANG</div>
+      <aside class="banner"><button class="close"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <p class="text">We and the services that deliver this site use cookies and similar technologies to measure how it performs. We do not use them for advertising. <a href="#">Privacy notice</a></p>
+        <div class="prefs"><div class="pref"><b><i class="box off"></i>Marketing</b><span>Not used on this site. We run no advertising or marketing cookies.</span></div><div class="pref"><b><i class="box on"></i>Analytics</b><span>Allows storage related to analytics (e.g., visit durations).</span></div></div>
+        <div class="actions"><button class="btn">Accept</button><button class="btn">Decline</button><button class="btn outline">Save</button></div></aside></div><p class="cap">Phone, Preferences open</p></div>
+  </div>
+</section>
+
+<section class="site be">
+  <h2>Belly</h2>
+  <p class="notes">Belly's ink, paper text, Newsreader. The ( . ) booking badge stays bottom-right, clear of the card.</p>
+  <div class="row">
+    <div><div class="frame desk"><div class="page"></div><div class="mast">BELLY</div><div class="hero"></div><div class="badge">( . )</div>
+      <aside class="banner"><button class="close"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <p class="text">We and the services that deliver this site use cookies and similar technologies to measure how it performs. We do not use them for advertising. <a href="#">Privacy notice</a></p>
+        <div class="actions"><button class="btn">Accept</button><button class="btn">Decline</button><button class="btn outline">Preferences</button></div></aside></div><p class="cap">Desktop</p></div>
+    <div><div class="frame phone"><div class="page"></div><div class="mast">BELLY</div><div class="hero" style="left:14px;right:14px;height:220px"></div>
+      <aside class="banner"><button class="close"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <p class="text">We and the services that deliver this site use cookies and similar technologies to measure how it performs. We do not use them for advertising. <a href="#">Privacy notice</a></p>
+        <div class="prefs"><div class="pref"><b><i class="box off"></i>Marketing</b><span>Not used on this site. We run no advertising or marketing cookies.</span></div><div class="pref"><b><i class="box on"></i>Analytics</b><span>Allows storage related to analytics (e.g., visit durations).</span></div></div>
+        <div class="actions"><button class="btn">Accept</button><button class="btn">Decline</button><button class="btn outline">Save</button></div></aside></div><p class="cap">Phone, Preferences open</p></div>
+  </div>
+</section>
+
+<section class="site bu">
+  <h2>Bunso</h2>
+  <p class="notes">Bunso's oxblood, bone text, Helvetica (the site's text face).</p>
+  <div class="row">
+    <div><div class="frame desk"><div class="page"></div><div class="mast">BUNSO</div><div class="blk"></div>
+      <aside class="banner"><button class="close"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <p class="text">We and the services that deliver this site use cookies and similar technologies to measure how it performs. We do not use them for advertising. <a href="#">Privacy notice</a></p>
+        <div class="actions"><button class="btn">Accept</button><button class="btn">Decline</button><button class="btn outline">Preferences</button></div></aside></div><p class="cap">Desktop</p></div>
+    <div><div class="frame phone"><div class="page"></div><div class="mast" style="font-size:30px">BUNSO</div><div class="blk" style="left:12px;right:12px;height:220px"></div>
+      <aside class="banner"><button class="close"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <p class="text">We and the services that deliver this site use cookies and similar technologies to measure how it performs. We do not use them for advertising. <a href="#">Privacy notice</a></p>
+        <div class="prefs"><div class="pref"><b><i class="box off"></i>Marketing</b><span>Not used on this site. We run no advertising or marketing cookies.</span></div><div class="pref"><b><i class="box on"></i>Analytics</b><span>Allows storage related to analytics (e.g., visit durations).</span></div></div>
+        <div class="actions"><button class="btn">Accept</button><button class="btn">Decline</button><button class="btn outline">Save</button></div></aside></div><p class="cap">Phone, Preferences open</p></div>
+  </div>
+</section>
+
+<section class="site cm">
+  <h2>Cafe Mama</h2>
+  <p class="notes">Cafe Mama's dark brown, cream text, Archivo. Until it's answered, the card covers the Focus Mode button in the bottom-left corner.</p>
+  <div class="row">
+    <div><div class="frame desk"><div class="page"></div><div class="word">CAFE MAMA</div><div class="clock">OPEN · 8–4</div>
+      <aside class="banner"><button class="close"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <p class="text">We and the services that deliver this site use cookies and similar technologies to measure how it performs. We do not use them for advertising. <a href="#">Privacy notice</a></p>
+        <div class="actions"><button class="btn">Accept</button><button class="btn">Decline</button><button class="btn outline">Preferences</button></div></aside></div><p class="cap">Desktop</p></div>
+    <div><div class="frame phone"><div class="page"></div><div class="word" style="font-size:40px">CAFE MAMA</div>
+      <aside class="banner"><button class="close"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <p class="text">We and the services that deliver this site use cookies and similar technologies to measure how it performs. We do not use them for advertising. <a href="#">Privacy notice</a></p>
+        <div class="prefs"><div class="pref"><b><i class="box off"></i>Marketing</b><span>Not used on this site. We run no advertising or marketing cookies.</span></div><div class="pref"><b><i class="box on"></i>Analytics</b><span>Allows storage related to analytics (e.g., visit durations).</span></div></div>
+        <div class="actions"><button class="btn">Accept</button><button class="btn">Decline</button><button class="btn outline">Save</button></div></aside></div><p class="cap">Phone, Preferences open</p></div>
+  </div>
+</section>
+
+<section class="site mg">
+  <h2>Maginhawa group (the original, for comparison)</h2>
+  <p class="notes">Already built. It goes live once Cloudflare has the build variable <code>NEXT_PUBLIC_GA_ID</code>.</p>
+  <div class="row">
+    <div><div class="frame desk"><div class="page"></div><div class="word">Maginhawa</div>
+      <aside class="banner"><button class="close"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <p class="text">We and the services that deliver this site use cookies and similar technologies to measure how it performs. We do not use them for advertising. <a href="#">Privacy notice</a></p>
+        <div class="actions"><button class="btn">Accept</button><button class="btn">Decline</button><button class="btn outline">Preferences</button></div></aside></div><p class="cap">Desktop</p></div>
+  </div>
+</section>
+</body>
+</html>

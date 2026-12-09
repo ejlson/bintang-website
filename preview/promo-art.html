@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bintang — Christmas promo (artwork)</title>
+<link rel="stylesheet" href="https://use.typekit.net/pev2vne.css">
+<style>
+  :root { --paper:#EDE9E9; --ink:#2D2D2D; --pine:#1D3A26; --xmas-red:#8E1B1F; --gold:#D3A73E; }
+  html, body { margin:0; height:100%; background:#0e0b0a; }
+  a { color:var(--paper); }
+  .aq { font-family:'aquavit',sans-serif; }
+  .hero { position:relative; width:100vw; height:100vh; min-height:640px; overflow:hidden; font-family:Helvetica,Arial,sans-serif; color:var(--paper);
+    background:#2D2D2D url(media/hero-poster.jpg) center/cover no-repeat; }
+  .wash { position:absolute; inset:0; background:linear-gradient(180deg,rgba(14,11,10,.3),rgba(14,11,10,0) 30%,rgba(14,11,10,0) 62%,rgba(14,11,10,.38)),rgba(120,62,20,.18); }
+  header { position:absolute; top:0; left:0; right:0; display:grid; grid-template-columns:1fr auto 1fr; align-items:start; padding:28px 32px; font-size:14px; line-height:1.2; }
+  header nav { display:flex; gap:28px; } header nav a { text-decoration:none; } header nav span { opacity:.92; }
+  .veil, .promo { z-index:5; }
+  .veil { position:absolute; inset:0; background:rgba(14,11,10,.62); backdrop-filter:blur(6px); }
+
+  .promo { position:absolute; left:50%; top:50%; transform:translate(-50%,-48%); width:min(1040px, calc(100vw - 32px));
+    background:var(--pine); box-shadow:0 30px 90px rgba(0,0,0,.55); }
+  .promo { border-radius:18px; }
+  .promo .art { display:block; width:100%; aspect-ratio:16/9; border-radius:18px 18px 0 0; overflow:hidden; }
+  .promo .art img { display:block; width:100%; height:100%; object-fit:cover; }
+  .bar { border-radius:0 0 18px 18px; }
+  .bar { display:flex; align-items:center; gap:24px; padding:14px 16px 14px 24px; border-top:3px solid var(--gold); }
+  .bar .when { flex:1; font-size:14px; letter-spacing:.12em; text-transform:uppercase; }
+  .bar .when small { display:block; font-family:Helvetica,Arial,sans-serif; font-size:13px; letter-spacing:0; text-transform:none; opacity:.85; margin-top:3px; }
+  .btn { display:inline-flex; align-items:center; min-height:44px; padding:0 22px; background:var(--gold); color:#1D3A26; font-size:15px; text-transform:uppercase; letter-spacing:.04em; text-decoration:none; }
+  .link { display:inline-flex; align-items:center; min-height:44px; font-size:14px; text-underline-offset:4px; }
+  .close { position:absolute; top:-14px; right:-14px; width:44px; height:44px; border-radius:50%; border:2px solid var(--paper);
+    background:var(--xmas-red); color:var(--paper); display:grid; place-items:center; cursor:pointer; box-shadow:0 6px 16px rgba(0,0,0,.4); }
+
+  .mini { position:absolute; right:20px; bottom:20px; width:86px; height:86px; overflow:hidden; border:2px solid var(--paper); border-radius:12px; display:block; }
+  .mini img { width:100%; height:100%; object-fit:cover; display:block; }
+  body:not(.closed) .mini { display:none; }
+  body.closed .veil, body.closed .promo { display:none; }
+
+  @media (width < 768px) {
+    header { display:flex; justify-content:space-between; align-items:center; padding:18px 16px; }
+    header nav { display:none; }
+    .promo { transform:translate(-50%,-50%); }
+    .bar { flex-wrap:wrap; gap:10px 18px; padding:14px 16px 16px; }
+    .bar .when { flex-basis:100%; }
+    .close { top:-18px; right:-6px; }
+    .promo { border-radius:14px; }
+    .promo .art { border-radius:14px 14px 0 0; }
+    .bar { border-radius:0 0 14px 14px; }
+    /* Phones get the mini too (today's thumbnail is hidden there). */
+    .mini { width:64px; height:64px; right:16px; bottom:24px; }
+  }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="wash"></div>
+  <header>
+    <nav><a href="#">About<br><span>Tungkol</span></a><a href="#">Menu<br><span>Mga Ulam</span></a><a href="#">Gallery<br><span>Larawan</span></a><a href="#">Journal<br><span>Balita</span></a></nav>
+    <a href="#" aria-label="Bintang home"><img src="media/brand/lion-head-paper.svg" alt="" style="height:52px;display:block"></a>
+    <nav style="justify-content:flex-end;text-align:right"><a href="#">Karaoke<br><span>Kantahan</span></a><a href="#">Contact us<br><span>Makipag-ugnayan</span></a></nav>
+  </header>
+
+  <div class="veil"></div>
+  <div class="promo" role="dialog" aria-modal="true" aria-labelledby="promo-title">
+    <h2 id="promo-title" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Christmas at Bintang</h2>
+    <a class="art" href="#book" aria-label="Book your festive feast at Bintang">
+      <img src="media/promo/christmas-2026.jpg" alt="Bintang Christmas: a festive table of Filipino dishes with baubles and tinsel. Book your festive feast at Bintang now. Karaoke available.">
+    </a>
+    <div class="bar">
+      <p class="when aq" style="margin:0">Christmas at Bintang<small>Two set menus, served as sharing platters</small></p>
+      <a class="link" href="menu-christmas.html#group">Group menu · £47</a>
+      <a class="link" href="menu-christmas.html#sharing">Sharing menu · £42</a>
+      <a class="btn aq" href="#book">Book your feast</a>
+    </div>
+    <button type="button" class="close" aria-label="Close">
+      <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2.4"/></svg>
+    </button>
+  </div>
+
+  <a class="mini" href="#" aria-label="Christmas at Bintang — open">
+    <img src="media/promo/christmas-mini-bauble.jpg" alt="">
+  </a>
+
+  <button type="button" aria-label="Pause background video" style="position:absolute;left:20px;bottom:20px;width:44px;height:44px;border:0;background:none;color:var(--paper);opacity:.85;display:grid;place-items:center">
+    <svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><rect width="3" height="12" fill="currentColor"/><rect x="7" width="3" height="12" fill="currentColor"/></svg>
+  </button>
+</div>
+<script>
+  if (location.hash === '#closed') document.body.classList.add('closed');
+</script>
+</body>
+</html>
