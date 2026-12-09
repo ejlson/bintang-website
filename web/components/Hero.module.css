@@ -2,6 +2,10 @@
   position: relative;
   height: 100vh;
   height: 100svh;
+  /* Home is this one screen and doesn't scroll, so follow the live viewport: if the
+     visitor arrives with the browser's toolbar collapsed, the film still fills it
+     instead of leaving a strip of page below. */
+  height: 100dvh;
   min-height: 640px;
   overflow: hidden;
   /* The posters come from the CMS, set on the element (HERO_POSTERS in Hero.tsx). */
